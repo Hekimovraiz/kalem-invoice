@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EA">
+<title>Kalem — Bir dakikada profesyonel fatura ve teklif</title>
+<meta name="description" content="Kayıt olmadan ücretsiz fatura, teklif ve proforma hazırla, PDF olarak indir. KDV ve indirim otomatik hesaplanır, verilerin cihazında kalır.">
+<meta property="og:title" content="Kalem — Bir dakikada profesyonel fatura ve teklif">
+<meta property="og:description" content="Kayıt yok, kurulum yok. Faturanı tarayıcında hazırla, PDF olarak indir, müşterine gönder.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E5E4B'/%3E%3Cpath d='M16 6l6.5 9.5L16 26l-6.5-10.5z' fill='%23F5F2EA'/%3E%3Ccircle cx='16' cy='15.5' r='1.9' fill='%230E5E4B'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F5F2EA; --paper-2:#ECE7DA; --ink:#14161A; --ink-2:#2B2F36; --muted:#5F646C; --line:#DCD6C8; --card:#FFFFFF;
+  --accent:#0E5E4B; --accent-2:#0A4638; --accent-soft:#E3EFE8; --mint:#8FD3B9; --warm:#B4432F;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(20,22,26,.06),0 10px 28px -10px rgba(20,22,26,.18);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:72px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:650;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background-color .15s,border-color .15s,color .15s,box-shadow .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(14,94,75,.6)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn.light:hover{background:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+
+.topbar{background:var(--ink);color:var(--paper);font-size:13.5px;text-align:center;padding:9px 16px;line-height:1.45}
+.topbar a{color:var(--mint);font-weight:700;text-decoration:none;margin-left:6px;white-space:nowrap}
+.topbar a:hover{text-decoration:underline}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.85);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:28px;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:inline-grid;grid-auto-flow:column;gap:2px;background:var(--paper-2);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:0 10px;min-height:32px;font-size:12.5px;font-weight:750;letter-spacing:.04em;color:var(--muted);cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,22,26,.14)}
+@media (max-width:980px){.nav-links{display:none}}
+@media (max-width:480px){.nav-cta{display:none}.brand{font-size:21px}}
+
+.hero{padding:72px 0 48px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;right:-12%;top:-18%;width:62vw;height:62vw;max-width:780px;max-height:780px;background:radial-gradient(closest-side,rgba(14,94,75,.13),rgba(14,94,75,0));pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,74px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-2);max-width:33em;margin:0 0 30px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.ticks li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:7px}
+.hero-art{position:relative;height:470px}
+.paper{position:absolute;left:50%;top:50%;width:min(300px,72%);aspect-ratio:210/297;background:#fff;border-radius:6px;box-shadow:0 30px 60px -22px rgba(20,22,26,.32),0 2px 6px rgba(20,22,26,.06)}
+.p3{transform:translate(-36%,-52%) rotate(9deg);background:#FAF8F3}
+.p2{transform:translate(-50%,-50%) rotate(3.5deg);background:#FDFCF9}
+.p1{transform:translate(-62%,-48%) rotate(-3deg);padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.pa-top{display:flex;justify-content:space-between;align-items:center}
+.pa-logo{width:32px;height:32px;border-radius:9px;background:var(--accent)}
+.pa-title{font-family:var(--serif);font-size:21px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.pa-lines i{display:block;height:7px;border-radius:4px;background:#ECE8DF;margin:7px 0;width:62%}
+.pa-lines i.s{width:40%}
+.pa-rows{border-top:1.5px solid var(--ink)}
+.pa-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #EEEAE2;font-size:11.5px;color:var(--ink-2)}
+.pa-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-row b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa-total{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:12px;gap:8px}
+.pa-total span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.pa-total b{font-family:var(--serif);font-size:22px;color:var(--accent);white-space:nowrap}
+.pa-stamp{position:absolute;right:26px;bottom:84px;border:2.5px solid var(--warm);color:var(--warm);font-weight:800;letter-spacing:.2em;padding:4px 12px;border-radius:5px;transform:rotate(-13deg);font-size:14px;opacity:.85}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:650;box-shadow:var(--shadow);white-space:nowrap;z-index:2}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.chip-a{right:0;top:12%}
+.chip-b{left:0;bottom:-5%}
+@media (max-width:900px){.hero{padding-top:44px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-art{height:420px}}
+@media (max-width:480px){.hero-art{height:370px}.paper{width:240px}.p1{padding:20px 18px;gap:11px}.pa-title{font-size:18px}.pa-total b{font-size:19px}.chip{font-size:12.5px;padding:8px 13px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.26s}
+  .chip{animation:float 5s ease-in-out infinite}
+  .chip-b{animation-delay:-2.5s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+.section-head{max-width:660px;margin:0 0 34px}
+.section-head h2{font-size:clamp(32px,4.4vw,50px);margin:10px 0 12px}
+.section-head p{color:var(--muted);margin:0;font-size:17px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+.app-section{padding:56px 0 88px}
+.app{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:28px;align-items:start}
+.editor{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px;margin:0;min-width:0}
+.card legend{float:left;width:100%;padding:0;margin:0 0 14px;font-family:var(--serif);font-size:20px;font-weight:600}
+.card legend + *{clear:both}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>span,.lbl{font-size:13px;font-weight:650;color:var(--ink-2)}
+.in{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#FCFBF8;font-size:16px;line-height:1.35;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.in::placeholder{color:#A6A9AE}
+.in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,94,75,.15);background:#fff}
+textarea.in{min-height:78px;resize:vertical}
+select.in{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314161A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+input[type="date"].in{-webkit-appearance:none;appearance:none}
+input[type="date"].in::-webkit-date-and-time-value{text-align:left}
+
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px}
+.segs.two{grid-template-columns:1fr 1fr}
+.segs label{position:relative;display:block;min-width:0}
+.segs input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.segs span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:0 4px;border-radius:9px;font-size:14px;font-weight:650;color:var(--muted);line-height:1.15;transition:background-color .15s,color .15s,box-shadow .15s}
+.segs input:checked+span{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,22,26,.14)}
+.segs input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.view-seg{display:none}
+.view-seg button{border:0;background:transparent;min-height:42px;border-radius:9px;font-weight:650;font-size:15px;color:var(--muted);cursor:pointer}
+.view-seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,22,26,.14)}
+
+.swatches{display:flex;gap:12px;flex-wrap:wrap;padding:2px}
+.sw{position:relative;width:32px;height:32px;display:block}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c)}
+.sw input:checked+span{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:5px}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:0;flex:none}
+
+.logo-field{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-thumb{width:58px;height:58px;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;background:var(--paper);overflow:hidden;flex:none;color:#A6A9AE;font-size:11px;font-weight:650}
+.logo-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.link-btn{background:none;border:0;padding:6px 0;color:var(--warm);font-weight:650;cursor:pointer;font-size:14px;white-space:nowrap}
+
+.client-tools{display:flex;gap:12px;align-items:center}
+.client-tools select{flex:1;min-width:0}
+.client-save{align-self:flex-start}
+
+.items{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#FCFBF8}
+.item-top{display:flex;gap:8px}
+.item-grid{display:grid;grid-template-columns:.8fr 1.3fr .75fr 1.25fr;gap:8px;margin-top:8px;align-items:end}
+.item-grid label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.item-grid label span,.item-sum span{font-size:11.5px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .in{min-height:40px;padding:8px 10px;background:#fff}
+.item-sum{display:flex;flex-direction:column;gap:4px;text-align:right;min-width:0}
+.item-sum b{min-height:40px;display:flex;align-items:center;justify-content:flex-end;font-variant-numeric:tabular-nums;font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px;line-height:1;color:var(--muted);display:grid;place-items:center}
+.icon-btn:hover{color:var(--warm);border-color:var(--warm)}
+.add-btn{margin-top:12px;width:100%;min-height:46px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;font-weight:650;color:var(--accent);cursor:pointer;transition:background-color .15s,border-color .15s}
+.add-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:440px){
+  .item-grid{grid-template-columns:1fr 1.3fr .8fr}
+  .item-sum{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;padding-top:4px}
+  .item-sum b{min-height:0}
+}
+.editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editor-actions .btn{width:100%;padding:0 12px}
+.editor-actions .wide{grid-column:1/-1}
+
+.preview-col{position:sticky;top:84px;min-width:0}
+.preview-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;min-height:48px}
+.save-status{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.save-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.stage{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:20px;max-height:calc(100vh - 176px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.doc-fit{position:relative;margin:0 auto}
+.doc-fit .doc{position:absolute;top:0;left:0;transform-origin:0 0}
+.hint{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.mobile-bar{display:none}
+
+@media (max-width:960px){
+  .app{grid-template-columns:1fr}
+  .view-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;scroll-margin-top:80px}
+  .app[data-view="edit"] .preview-col{display:none}
+  .app[data-view="preview"] .editor{display:none}
+  .preview-col{position:static}
+  .preview-bar .btn{display:none}
+  .stage{max-height:none;padding:10px;overflow:visible}
+  .mobile-bar{display:flex;gap:8px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin-top:4px;background:rgba(20,22,26,.94);padding:6px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(20,22,26,.5)}
+  .mobile-bar .btn{flex:1}
+}
+
+.doc{--doc-accent:#0E5E4B;width:794px;min-height:1123px;background:#fff;color:#1B1D21;padding:60px 64px 46px;position:relative;font:13px/1.5 var(--sans);display:flex;flex-direction:column;text-align:left;box-shadow:0 1px 2px rgba(20,22,26,.08),0 18px 40px -16px rgba(20,22,26,.28)}
+.doc .pre{white-space:pre-line}
+.doc .ph{color:#B6B9BF}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.d-from{max-width:54%;min-width:0;overflow-wrap:anywhere}
+.d-logo{display:block;max-height:60px;max-width:200px;object-fit:contain;margin-bottom:14px}
+.d-name{font-weight:700;font-size:15.5px;margin-bottom:4px}
+.d-small{font-size:12px;color:#5E636B;line-height:1.55}
+.d-titlebox{text-align:right;flex:none}
+.d-title{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:.06em;line-height:1;color:var(--doc-accent);margin-bottom:18px}
+.d-title.long{font-size:30px}
+.d-meta{border-collapse:collapse;margin-left:auto;font-size:12.5px}
+.d-meta th{font-weight:500;color:#80858C;text-align:left;padding:3px 18px 3px 0}
+.d-meta td{text-align:right;font-weight:650;padding:3px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-parties{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-top:40px;padding:22px 0;border-top:1px solid #E7E3DA;border-bottom:1px solid #E7E3DA}
+.d-to{max-width:56%;min-width:0;overflow-wrap:anywhere}
+.d-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A8F96;margin-bottom:8px}
+.d-due{text-align:right}
+.d-big{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1;color:var(--doc-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-items{width:100%;border-collapse:collapse;margin-top:30px}
+.d-items thead{display:table-header-group}
+.d-items th{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A8F96;text-align:left;padding:0 10px 10px;border-bottom:1.5px solid #1B1D21}
+.d-items td{padding:13px 10px;border-bottom:1px solid #EFECE5;vertical-align:top}
+.d-items th:first-child,.d-items td:first-child{padding-left:0}
+.d-items th:last-child,.d-items td:last-child{padding-right:0}
+.d-items td:first-child{overflow-wrap:anywhere}
+.d-items .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.d-items tr{break-inside:avoid;page-break-inside:avoid}
+.d-items td.empty{text-align:center;padding:30px 0}
+.d-sumwrap{position:relative;break-inside:avoid;page-break-inside:avoid}
+.d-totals{width:320px;margin:20px 0 0 auto;font-variant-numeric:tabular-nums}
+.d-totals .r{display:flex;justify-content:space-between;gap:20px;padding:5px 0;color:#4A4F57}
+.d-totals .r b{font-weight:650;color:#1B1D21;white-space:nowrap}
+.d-totals .g{margin-top:8px;padding-top:12px;border-top:1.5px solid #1B1D21;font-size:15px;font-weight:700;color:#1B1D21;align-items:baseline}
+.d-totals .g b{color:var(--doc-accent);font-size:19px}
+.d-stamp{position:absolute;left:24px;top:26px;border:3px solid var(--doc-accent);color:var(--doc-accent);padding:7px 18px;border-radius:6px;font:800 22px/1 var(--sans);letter-spacing:.2em;transform:rotate(-12deg);opacity:.72;pointer-events:none}
+.d-notes{margin-top:40px;padding:18px 20px;background:#F8F6F1;border-radius:8px;font-size:12.5px;color:#3A3F46;break-inside:avoid;page-break-inside:avoid;overflow-wrap:anywhere}
+.d-foot{margin-top:auto;padding-top:36px;text-align:center;font-size:10.5px;color:#A3A7AD;letter-spacing:.04em}
+.tpl-bant .d-head{background:var(--doc-accent);color:#fff;margin:-60px -64px 0;padding:52px 64px 40px}
+.tpl-bant .d-title{color:#fff}
+.tpl-bant .d-head .d-small{color:rgba(255,255,255,.82)}
+.tpl-bant .d-head .ph{color:rgba(255,255,255,.55)}
+.tpl-bant .d-meta th{color:rgba(255,255,255,.7)}
+.tpl-bant .d-logo{background:#fff;padding:6px 8px;border-radius:8px}
+.tpl-bant .d-parties{border-top:0;margin-top:14px}
+
+.features{padding:88px 0;border-top:1px solid var(--line)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.feat{background:var(--paper);padding:32px 28px}
+.feat svg{width:28px;height:28px;color:var(--accent)}
+.feat h3{font-size:23px;margin:18px 0 8px}
+.feat p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:860px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.feat-grid{grid-template-columns:1fr}.feat{padding:26px 22px}}
+
+.steps{padding:88px 0;background:var(--ink);color:var(--paper)}
+.steps .eyebrow{color:var(--mint)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:8px}
+.step{border-top:1px solid rgba(245,242,234,.2);padding-top:24px}
+.step-n{font-family:var(--serif);font-size:58px;line-height:1;color:var(--mint)}
+.step h3{font-size:25px;margin:16px 0 8px}
+.step p{margin:0;color:rgba(245,242,234,.7)}
+@media (max-width:760px){.steps-grid{grid-template-columns:1fr;gap:24px}}
+
+.pricing{padding:96px 0}
+.pricing .center-row{display:flex;justify-content:center}
+.billing{display:inline-grid;grid-template-columns:auto auto;gap:4px;background:var(--paper-2);border-radius:999px;padding:4px;margin:0 0 40px}
+.billing button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-weight:650;font-size:14.5px;cursor:pointer;color:var(--muted)}
+.billing button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,22,26,.14)}
+.billing small{color:var(--accent);font-weight:800;margin-left:4px;font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;position:relative}
+.plan.featured{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:#fff;font-size:12px;font-weight:750;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.plan h3{font-size:26px}
+.plan .desc{color:var(--muted);font-size:15px;margin:6px 0 22px}
+.plan.featured .desc{color:rgba(245,242,234,.65)}
+.price{display:flex;align-items:baseline;gap:6px;margin-bottom:24px}
+.price b{font-family:var(--serif);font-size:54px;line-height:1;font-weight:600}
+.price span{color:var(--muted);font-size:15px}
+.plan.featured .price span{color:rgba(245,242,234,.6)}
+.trial-note{font-size:13.5px;color:var(--muted);margin:-14px 0 22px}
+.plan.featured .trial-note{color:rgba(245,242,234,.7)}
+.plan ul{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-direction:column;gap:11px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--accent);font-weight:800}
+.plan.featured li::before{color:var(--mint)}
+.plan .btn{margin-top:auto;width:100%}
+.plan.featured .btn.primary{background:var(--mint);color:var(--ink);box-shadow:none}
+.plan.featured .btn.primary:hover{background:#A9E0CB}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:470px;margin:0 auto;gap:26px}}
+
+.faq{padding:24px 0 96px}
+.faq-list{max-width:800px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--serif);font-size:21px;font-weight:600;position:relative;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:28px;font-weight:400;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 24px;color:var(--ink-2);max-width:64ch}
+
+.final{padding:0 0 96px}
+.final-box{background:var(--accent);color:#fff;border-radius:30px;padding:72px 32px;text-align:center;position:relative;overflow:hidden}
+.final-box::before,.final-box::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+.final-box::before{width:520px;height:520px;left:-180px;top:-260px}
+.final-box::after{width:420px;height:420px;right:-140px;bottom:-240px}
+.final-box h2{font-size:clamp(32px,4.6vw,56px);margin:0 auto 14px;max-width:16em;position:relative}
+.final-box p{margin:0 0 30px;opacity:.85;font-size:18px;position:relative}
+.final-box .btn{position:relative}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.foot-in .brand{font-size:19px;color:var(--ink)}
+.foot-in .brand svg{width:24px;height:24px}
+
+dialog{border:0;border-radius:24px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.wl{padding:34px 28px 28px;position:relative}
+.wl h3{font-size:30px;margin:0 0 8px;padding-right:32px}
+.wl p{color:var(--muted);margin:0 0 20px}
+.wl .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.wl form{display:flex;flex-direction:column;gap:10px}
+.wl-done{font-weight:650;color:var(--accent)}
+
+#print-root{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+  body > *:not(#print-root){display:none !important}
+  #print-root{display:block !important}
+  #print-root .doc{width:210mm;min-height:296mm;box-shadow:none;margin:0}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span data-i18n="topbar.text">Pro artık ilk ay ücretsiz. Kart gerekir, istediğin zaman iptal edersin.</span><a href="#fiyatlar" data-i18n="topbar.link">Planları gör →</a></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="Kalem">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E5E4B"/><path d="M16 6l6.5 9.5L16 26l-6.5-10.5z" fill="#F5F2EA"/><circle cx="16" cy="15.5" r="1.9" fill="#0E5E4B"/></svg>
+      Kalem
+    </a>
+    <nav class="nav-links">
+      <a href="#olustur" data-i18n="nav.editor">Editör</a>
+      <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
+      <a href="#fiyatlar" data-i18n="nav.pricing">Fiyatlar</a>
+      <a href="#sss" data-i18n="nav.faq">SSS</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="az" aria-pressed="false">AZ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn primary sm nav-cta" href="#olustur" data-i18n="nav.cta">Ücretsiz başla</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow rise" data-i18n="hero.eyebrow">Serbest çalışanlar ve küçük işletmeler için</span>
+        <h1 class="rise d1" data-i18n="hero.title">Faturanı bir dakikada kes. <em>Paranı daha hızlı al.</em></h1>
+        <p class="lead rise d2" data-i18n="hero.lead">Kayıt yok, kurulum yok. Fatura, teklif ve proformanı tarayıcında hazırla, PDF olarak indir, müşterine gönder. KDV ve indirim kendiliğinden hesaplanır; verilerin cihazından çıkmaz.</p>
+        <div class="hero-ctas rise d3">
+          <a class="btn primary" href="#olustur" data-i18n="hero.cta1">Hemen fatura oluştur <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#fiyatlar" data-i18n="hero.cta2">Fiyatları gör</a>
+        </div>
+        <ul class="ticks rise d4">
+          <li data-i18n="hero.t1">Kredi kartı gerekmez</li>
+          <li>₺ ₼ $ € £ ₽</li>
+          <li data-i18n="hero.t3">Telefonda da çalışır</li>
+        </ul>
+      </div>
+      <div class="hero-art rise d2" aria-hidden="true">
+        <div class="paper p3"></div>
+        <div class="paper p2"></div>
+        <div class="paper p1">
+          <div class="pa-top"><span class="pa-logo"></span><span class="pa-title" data-i18n="art.title">FATURA</span></div>
+          <div class="pa-lines"><i></i><i class="s"></i></div>
+          <div class="pa-rows">
+            <div class="pa-row"><span data-i18n="art.r1">Marka kimliği</span><b data-i18n="art.r1v">₺18.000,00</b></div>
+            <div class="pa-row"><span data-i18n="art.r2">Web arayüzü</span><b data-i18n="art.r2v">₺32.000,00</b></div>
+            <div class="pa-row"><span data-i18n="art.r3">Sosyal medya seti</span><b data-i18n="art.r3v">₺9.000,00</b></div>
+          </div>
+          <div class="pa-stamp" data-i18n="art.stamp">ÖDENDİ</div>
+          <div class="pa-total"><span data-i18n="art.total">Toplam</span><b data-i18n="art.totalv">₺67.260,00</b></div>
+        </div>
+        <div class="chip chip-a"><i></i><span data-i18n="art.chipA">PDF hazır</span></div>
+        <div class="chip chip-b"><i></i><span data-i18n="art.chipB">KDV otomatik hesaplandı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="olustur" class="app-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="app.eyebrow">Canlı editör</span>
+        <h2 data-i18n="app.title">Yaz. Gör. Gönder.</h2>
+        <p data-i18n="app.lead">Alanları doldur, belgen anında oluşsun. Her değişiklik cihazına otomatik kaydedilir.</p>
+      </div>
+
+      <noscript><p class="card">Editörün çalışması için tarayıcında JavaScript'in açık olması gerekir.</p></noscript>
+
+      <div class="view-seg" role="tablist">
+        <button type="button" role="tab" data-view-btn="edit" aria-selected="true" data-i18n="view.edit">Düzenle</button>
+        <button type="button" role="tab" data-view-btn="preview" aria-selected="false" data-i18n="view.preview">Önizle</button>
+      </div>
+
+      <div class="app" id="app" data-view="edit">
+        <form class="editor" id="editor" autocomplete="off" novalidate>
+          <fieldset class="card">
+            <legend data-i18n="f.doc">Belge</legend>
+            <div class="stack">
+              <div class="segs" role="radiogroup">
+                <label><input type="radio" name="type" value="fatura" data-key="type"><span data-i18n="type.fatura">Fatura</span></label>
+                <label><input type="radio" name="type" value="teklif" data-key="type"><span data-i18n="type.teklif">Teklif</span></label>
+                <label><input type="radio" name="type" value="proforma" data-key="type"><span data-i18n="type.proforma">Proforma</span></label>
+              </div>
+              <div class="grid2">
+                <label class="field"><span data-i18n="f.number">Belge no</span><input class="in" data-key="number" maxlength="40"></label>
+                <label class="field"><span data-i18n="f.currency">Para birimi</span>
+                  <select class="in" data-key="currency">
+                    <option value="TRY" data-i18n="cur.TRY">₺ Türk lirası</option>
+                    <option value="AZN" data-i18n="cur.AZN">₼ Azerbaycan manatı</option>
+                    <option value="USD" data-i18n="cur.USD">$ ABD doları</option>
+                    <option value="EUR" data-i18n="cur.EUR">€ Euro</option>
+                    <option value="GBP" data-i18n="cur.GBP">£ İngiliz sterlini</option>
+                    <option value="RUB" data-i18n="cur.RUB">₽ Rus rublesi</option>
+                  </select>
+                </label>
+                <label class="field"><span data-i18n="f.date">Tarih</span><input class="in" type="date" data-key="date"></label>
+                <label class="field"><span id="dueLabel">Son ödeme</span><input class="in" type="date" data-key="due"></label>
+              </div>
+              <div class="field">
+                <span class="lbl" data-i18n="f.template">Şablon</span>
+                <div class="segs two" role="radiogroup">
+                  <label><input type="radio" name="template" value="sade" data-key="template"><span data-i18n="tpl.sade">Sade</span></label>
+                  <label><input type="radio" name="template" value="bant" data-key="template"><span data-i18n="tpl.bant">Renkli bant</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <span class="lbl" data-i18n="f.accent">Vurgu rengi</span>
+                <div class="swatches" role="radiogroup">
+                  <label class="sw" style="--c:#0E5E4B"><input type="radio" name="accent" value="#0E5E4B" data-key="accent" aria-label="#0E5E4B"><span></span></label>
+                  <label class="sw" style="--c:#1F3A8A"><input type="radio" name="accent" value="#1F3A8A" data-key="accent" aria-label="#1F3A8A"><span></span></label>
+                  <label class="sw" style="--c:#14161A"><input type="radio" name="accent" value="#14161A" data-key="accent" aria-label="#14161A"><span></span></label>
+                  <label class="sw" style="--c:#B4432F"><input type="radio" name="accent" value="#B4432F" data-key="accent" aria-label="#B4432F"><span></span></label>
+                  <label class="sw" style="--c:#6B3FA0"><input type="radio" name="accent" value="#6B3FA0" data-key="accent" aria-label="#6B3FA0"><span></span></label>
+                  <label class="sw" style="--c:#9A7316"><input type="radio" name="accent" value="#9A7316" data-key="accent" aria-label="#9A7316"><span></span></label>
+                </div>
+              </div>
+              <label class="check"><input type="checkbox" data-key="paid"><span id="paidLabel">Ödendi olarak işaretle</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="f.you">Senin bilgilerin</legend>
+            <div class="stack">
+              <div class="logo-field">
+                <div class="logo-thumb" id="logoThumb">LOGO</div>
+                <label class="btn ghost sm file-btn"><span id="logoBtnText">Logo yükle</span><input type="file" id="logoInput" accept="image/*" aria-label="Logo"></label>
+                <button type="button" class="link-btn" id="logoRemove" hidden data-i18n="logo.remove">Kaldır</button>
+              </div>
+              <label class="field"><span data-i18n="f.name">Firma / ad soyad</span><input class="in" data-key="fromName" placeholder="Örn. Deniz Yılmaz Tasarım" data-i18n-ph="ph.fromName"></label>
+              <label class="field"><span data-i18n="f.address">Adres</span><textarea class="in" data-key="fromAddress" rows="2" placeholder="Sokak, no&#10;İlçe, şehir" data-i18n-ph="ph.address"></textarea></label>
+              <div class="grid2">
+                <label class="field"><span data-i18n="f.tax">Vergi no</span><input class="in" data-key="fromTax" placeholder="VKN / TCKN / VÖEN" data-i18n-ph="ph.tax"></label>
+                <label class="field"><span data-i18n="f.contact">E-posta / telefon</span><input class="in" data-key="fromContact" placeholder="ornek@eposta.com" data-i18n-ph="ph.fromContact"></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="f.client">Müşteri</legend>
+            <div class="stack">
+              <div class="client-tools" id="clientTools" hidden>
+                <select class="in" id="clientPick" aria-label="Müşteri"></select>
+                <button type="button" class="link-btn" id="clientDel" hidden data-i18n="client.del">Sil</button>
+              </div>
+              <label class="field"><span data-i18n="f.name">Firma / ad soyad</span><input class="in" data-key="toName" placeholder="Örn. Atlas Kahve Ltd. Şti." data-i18n-ph="ph.toName"></label>
+              <label class="field"><span data-i18n="f.address">Adres</span><textarea class="in" data-key="toAddress" rows="2" placeholder="Sokak, no&#10;İlçe, şehir" data-i18n-ph="ph.address"></textarea></label>
+              <div class="grid2">
+                <label class="field"><span data-i18n="f.tax">Vergi no</span><input class="in" data-key="toTax" placeholder="VKN / TCKN / VÖEN" data-i18n-ph="ph.tax"></label>
+                <label class="field"><span data-i18n="f.contact">E-posta / telefon</span><input class="in" data-key="toContact" placeholder="musteri@eposta.com" data-i18n-ph="ph.toContact"></label>
+              </div>
+              <button type="button" class="btn ghost sm client-save" id="clientSave" data-i18n="client.save">Müşteriyi kaydet</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="f.items">Kalemler</legend>
+            <div>
+              <div class="items" id="items"></div>
+              <button type="button" class="add-btn" id="addItem" data-i18n="item.add">+ Kalem ekle</button>
+              <div class="grid2" style="margin-top:14px">
+                <label class="field"><span data-i18n="f.discount">Genel indirim (%)</span><input class="in" data-key="discount" inputmode="decimal" placeholder="0"></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="f.notes">Notlar ve ödeme bilgisi</legend>
+            <textarea class="in" data-key="notes" rows="3" aria-label="Notes" placeholder="IBAN, ödeme koşulları, teşekkür notu…" data-i18n-ph="ph.notes"></textarea>
+          </fieldset>
+
+          <div class="editor-actions">
+            <button type="button" class="btn ghost sm" id="newDoc" data-i18n="btn.new">Yeni belge</button>
+            <button type="button" class="btn ghost sm" id="dupDoc" data-i18n="btn.dup">Kopyasını oluştur</button>
+            <button type="button" class="btn ghost sm" id="exportBtn" data-i18n="btn.export">Yedekle (JSON)</button>
+            <button type="button" class="btn ghost sm" id="importBtn" data-i18n="btn.import">Yükle (JSON)</button>
+            <button type="button" class="btn ghost sm wide" id="sampleDoc" data-i18n="btn.sample">Örnekle doldur</button>
+            <input type="file" id="importInput" accept=".json,application/json" hidden>
+          </div>
+        </form>
+
+        <div class="preview-col">
+          <div class="preview-bar">
+            <span class="save-status" id="saveStatus" aria-live="polite">Cihazına kaydedildi</span>
+            <button type="button" class="btn primary sm" data-print data-i18n="btn.pdf">PDF indir</button>
+          </div>
+          <div class="stage" id="stage"><div class="doc-fit" id="docFit"><div class="doc" id="doc"></div></div></div>
+          <p class="hint" data-i18n="hint">Açılan pencerede hedef olarak “PDF olarak kaydet”i seç. iPhone’da: Paylaş → Yazdır → Kaydet.</p>
+        </div>
+
+        <div class="mobile-bar">
+          <button type="button" class="btn light sm" id="toggleView">Önizle</button>
+          <button type="button" class="btn primary sm" data-print data-i18n="btn.pdf">PDF indir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="feat.eyebrow">Neden Kalem</span>
+        <h2 data-i18n="feat.title">Fatura kesmek bir iş değil, bir an olmalı.</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3 data-i18n="f1h">Bir dakikada hazır</h3>
+          <p data-i18n="f1p">Şablon aramak, tabloda hücre kaydırmak yok. Alanları doldur, belge hazır.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <h3 data-i18n="f2h">Gizlilik önce gelir</h3>
+          <p data-i18n="f2p">Hesap açmazsın, veriler sunucuya gitmez. Her şey yalnızca senin tarayıcında saklanır.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <h3 data-i18n="f3h">Altı para birimi</h3>
+          <p data-i18n="f3p">₺, ₼, $, €, £ ve ₽ ile çalış. Tutarlar yerel biçimde, kuruşu kuruşuna görünür.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+          <h3 data-i18n="f4h">Hesap makinesi içinde</h3>
+          <p data-i18n="f4p">Satır bazlı KDV, yüzde indirim ve genel toplam kendiliğinden hesaplanır.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+          <h3 data-i18n="f5h">PDF ya da kâğıt</h3>
+          <p data-i18n="f5p">Tek tuşla A4 PDF al ya da yazdır. Sayfada yalnızca belgen çıkar, menüler değil.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <h3 data-i18n="f6h">Cebinden çalış</h3>
+          <p data-i18n="f6p">Telefonda da tam editör. Müşterinin yanındayken teklifi orada hazırla, orada gönder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="steps.eyebrow">Nasıl çalışır</span>
+        <h2 data-i18n="steps.title">Üç adım. Hepsi bu.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><div class="step-n">1</div><h3 data-i18n="s1h">Bilgilerini gir</h3><p data-i18n="s1p">Firma adın, logon ve iletişim bilgilerin bir kez girilir; sonraki belgelerde hazır bekler.</p></div>
+        <div class="step"><div class="step-n">2</div><h3 data-i18n="s2h">Kalemleri ekle</h3><p data-i18n="s2p">Hizmet ya da ürünlerini yaz; miktar, fiyat ve KDV'yi gir. Toplamları Kalem hesaplar.</p></div>
+        <div class="step"><div class="step-n">3</div><h3 data-i18n="s3h">İndir ve gönder</h3><p data-i18n="s3p">PDF'i indir, e-postayla ya da mesajla gönder. Ödeme gelince “Ödendi” damgasını vur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fiyatlar" class="pricing">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow" data-i18n="pr.eyebrow">Fiyatlar</span>
+        <h2 data-i18n="pr.title">Ücretsiz başla. Büyüdükçe yükselt.</h2>
+        <p data-i18n="pr.lead">Editörün tamamı ücretsiz. Pro ve Ekip, işini büyütenler için; ilk ay bizden.</p>
+      </div>
+      <div class="center-row">
+        <div class="billing" role="group">
+          <button type="button" data-billing="monthly" aria-pressed="true" data-i18n="pr.monthly">Aylık</button>
+          <button type="button" data-billing="yearly" aria-pressed="false" data-i18n="pr.yearly">Yıllık <small>2 ay bedava</small></button>
+        </div>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-i18n="free.name">Ücretsiz</h3>
+          <p class="desc" data-i18n="free.desc">Hemen başlamak isteyen herkes için.</p>
+          <div class="price"><b>$0</b><span data-i18n="free.period">/ sonsuza dek</span></div>
+          <ul>
+            <li data-i18n="free.f1">Sınırsız fatura, teklif ve proforma</li>
+            <li data-i18n="free.f2">A4 PDF çıktı ve yazdırma</li>
+            <li data-i18n="free.f3">6 para birimi, satır bazlı KDV</li>
+            <li data-i18n="free.f4">2 şablon, 6 renk</li>
+            <li data-i18n="free.f5">Cihazda otomatik kayıt ve JSON yedek</li>
+            <li data-i18n="free.f6">Kayıtlı müşteriler, tek tıkla kopya</li>
+          </ul>
+          <a class="btn ghost" href="#olustur" data-i18n="free.cta">Şimdi başla</a>
+        </div>
+        <div class="plan featured">
+          <span class="badge" data-i18n="pro.badge">En çok tercih edilen</span>
+          <h3>Pro</h3>
+          <p class="desc" data-i18n="pro.desc">Markasını öne çıkaran serbest çalışanlar için.</p>
+          <div class="price" data-price data-monthly="$9" data-yearly="$90"><b>$9</b><span>/ ay</span></div>
+          <p class="trial-note" data-note></p>
+          <ul>
+            <li data-i18n="pro.f1">Ücretsiz plandaki her şey</li>
+            <li data-i18n="pro.f2">“Kalem ile hazırlandı” ibaresi olmadan belgeler</li>
+            <li data-i18n="pro.f3">Müşteri ve ürün listen tüm cihazlarında</li>
+            <li data-i18n="pro.f4">Bulutta belge geçmişi</li>
+            <li data-i18n="pro.f5">Uygulamadan doğrudan e-posta gönderimi</li>
+            <li data-i18n="pro.f6">Öncelikli destek</li>
+          </ul>
+          <button type="button" class="btn primary" data-plan="pro" data-i18n="pro.cta">1 ay ücretsiz dene</button>
+        </div>
+        <div class="plan">
+          <h3 data-i18n="team.name">Ekip</h3>
+          <p class="desc" data-i18n="team.desc">Ajanslar ve büyüyen küçük işletmeler için.</p>
+          <div class="price" data-price data-monthly="$29" data-yearly="$290"><b>$29</b><span>/ ay</span></div>
+          <p class="trial-note" data-note></p>
+          <ul>
+            <li data-i18n="team.f1">Pro'daki her şey</li>
+            <li data-i18n="team.f2">5 kullanıcıya kadar</li>
+            <li data-i18n="team.f3">Ortak marka kiti ve şablonlar</li>
+            <li data-i18n="team.f4">Rol ve yetki yönetimi</li>
+            <li data-i18n="team.f5">Muhasebe için CSV dışa aktarma</li>
+          </ul>
+          <button type="button" class="btn ghost" data-plan="team" data-i18n="team.cta">1 ay ücretsiz dene</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss" class="faq">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow" data-i18n="faq.eyebrow">SSS</span>
+        <h2 data-i18n="faq.title">Merak edilenler</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary data-i18n="q1">Gerçekten ücretsiz mi?</summary><p data-i18n="a1">Evet. Editör, sınırsız belge ve PDF çıktısı ücretsizdir; kayıt ya da kredi kartı istenmez. Pro ve Ekip planları, ibaresiz belgeler ve ekip özellikleri isteyenler içindir.</p></details>
+        <details><summary data-i18n="q2">Ücretsiz deneme nasıl işliyor?</summary><p data-i18n="a2">Pro ya da Ekip planını 30 gün ücretsiz kullanırsın. Kayıtta kart bilgisi istenir ama ücret alınmaz; deneme bitmeden önce hatırlatma gönderilir. Deneme içinde iptal edersen hiç ödeme yapmazsın.</p></details>
+        <details><summary data-i18n="q3">Verilerim nerede saklanıyor?</summary><p data-i18n="a3">Yalnızca kendi tarayıcında. Girdiğin bilgiler hiçbir sunucuya gönderilmez. Tarayıcı verilerini temizlersen belge de silinir; önemli belgelerini PDF ya da JSON yedeği olarak saklamanı öneririz.</p></details>
+        <details><summary data-i18n="q4">PDF'i nasıl indiririm?</summary><p data-i18n="a4">“PDF indir” düğmesine bas. Açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet”i seç. iPhone'da Paylaş → Yazdır adımlarından sonra Kaydet'e dokun.</p></details>
+        <details><summary data-i18n="q5">Bu belgeler yasal fatura yerine geçer mi?</summary><p data-i18n="a5">Kalem; teklif, proforma ve serbest çalışan faturaları için tasarlandı. e-Fatura ya da e-Arşiv yükümlülüğün varsa resmi faturayı yetkili sistem üzerinden düzenlemen gerekir. Emin değilsen mali müşavirine danış.</p></details>
+        <details><summary data-i18n="q6">Hangi para birimlerini ve vergi oranlarını kullanabilirim?</summary><p data-i18n="a6">Türk lirası, Azerbaycan manatı, ABD doları, euro, İngiliz sterlini ve Rus rublesi desteklenir. KDV oranını her kalem için ayrı girebilirsin; farklı oranlar belgede ayrı satırlarda gösterilir.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="final-box">
+        <h2 data-i18n="final.title">Bir sonraki faturan bir dakika uzağında.</h2>
+        <p data-i18n="final.lead">Kayıt yok, kart yok. Şimdi dene.</p>
+        <a class="btn light" href="#olustur" data-i18n="final.cta">Fatura oluştur <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#" aria-label="Kalem">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E5E4B"/><path d="M16 6l6.5 9.5L16 26l-6.5-10.5z" fill="#F5F2EA"/><circle cx="16" cy="15.5" r="1.9" fill="#0E5E4B"/></svg>
+      Kalem
+    </a>
+    <span>© <span id="year">2026</span> Kalem · <span data-i18n="foot.text">Verilerin yalnızca senin cihazında saklanır.</span></span>
+  </div>
+</footer>
+
+<dialog id="waitlist" aria-labelledby="wlTitle">
+  <div class="wl">
+    <button type="button" class="x" data-close aria-label="×">×</button>
+    <h3 id="wlTitle">Pro çok yakında</h3>
+    <p id="wlText" data-i18n="wl.text">Açıldığında ilk haberi sen al. E-postanı bırak, sana yazalım.</p>
+    <form id="wlForm">
+      <input class="in" type="email" id="wlEmail" required placeholder="ornek@eposta.com" data-i18n-ph="ph.email" autocomplete="email" aria-label="E-mail">
+      <button type="submit" class="btn primary" data-i18n="wl.submit">Haber ver</button>
+    </form>
+    <p class="wl-done" id="wlDone" hidden data-i18n="wl.done">Teşekkürler! Plan açıldığında sana haber vereceğiz.</p>
+  </div>
+</dialog>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CONFIG = {
+    paymentLinks: {
+      pro:  { monthly: '', yearly: '' },
+      team: { monthly: '', yearly: '' }
+    },
+    contactEmail: ''
+  };
+
+  const I18N = {
+    tr: {
+      'd.fatura': 'FATURA', 'd.teklif': 'TEKLİF', 'd.proforma': 'PROFORMA',
+      'due.fatura': 'Son ödeme', 'due.teklif': 'Geçerlilik', 'due.proforma': 'Son ödeme',
+      'to.fatura': 'Fatura edilen', 'to.teklif': 'Teklif sunulan', 'to.proforma': 'Alıcı',
+      'tot.fatura': 'Ödenecek tutar', 'tot.teklif': 'Teklif tutarı', 'tot.proforma': 'Ödenecek tutar',
+      'stamp.fatura': 'ÖDENDİ', 'stamp.teklif': 'ONAYLANDI', 'stamp.proforma': 'ÖDENDİ',
+      'paid.fatura': 'Ödendi olarak işaretle', 'paid.teklif': 'Onaylandı olarak işaretle', 'paid.proforma': 'Ödendi olarak işaretle',
+      'doc.no': 'Belge no', 'doc.date': 'Tarih',
+      'th.desc': 'Açıklama', 'th.qty': 'Miktar', 'th.price': 'Birim fiyat', 'th.vat': 'KDV', 'th.amount': 'Tutar',
+      't.sub': 'Ara toplam', 't.disc': 'İndirim', 't.vat': 'KDV', 't.grand': 'Genel toplam',
+      'doc.notes': 'Notlar', 'doc.empty': 'Henüz kalem eklenmedi', 'doc.descPh': 'Açıklama',
+      'ph.company': 'Firma adın', 'ph.client': 'Müşteri adı', 'doc.foot': 'Kalem ile hazırlandı',
+      'item.descPh': 'Hizmet ya da ürün açıklaması', 'item.qty': 'Miktar', 'item.price': 'Birim fiyat', 'item.vat': 'KDV %', 'item.sum': 'Tutar', 'item.del': 'Kalemi sil',
+      'logo.ph': 'LOGO', 'logo.upload': 'Logo yükle', 'logo.change': 'Değiştir',
+      'status.saved': 'Cihazına kaydedildi', 'status.saving': 'Kaydediliyor…', 'status.off': 'Otomatik kayıt bu tarayıcıda kapalı',
+      'status.dup': 'Kopya oluşturuldu: {n}', 'status.imported': 'Yedek yüklendi', 'status.clientSaved': 'Müşteri kaydedildi',
+      'mbar.preview': 'Önizle', 'mbar.edit': 'Düzenle',
+      'per.month': '/ ay', 'per.year': '/ yıl',
+      'pro.note': 'İlk ay ücretsiz, sonra {p}. İstediğin zaman iptal.',
+      'wl.soon': '{plan} çok yakında', 'plan.pro': 'Pro', 'plan.team': 'Ekip',
+      'client.pick': 'Kayıtlı müşteri seç…',
+      'confirm.new': 'Yeni belge oluşturulsun mu?\nSenin bilgilerin ve notların korunur; müşteri ve kalemler temizlenir.',
+      'confirm.sample': 'Mevcut belgenin yerine örnek belge yüklensin mi?',
+      'confirm.import': 'Mevcut belgenin yerine yedek yüklensin mi?',
+      'confirm.delClient': '“{name}” kayıtlı müşterilerden silinsin mi?',
+      'alert.img': 'Bu görsel açılamadı. PNG ya da JPG dene.',
+      'alert.soon': '{plan} planı çok yakında açılıyor.',
+      'alert.import': 'Bu dosya okunamadı. Kalem’den alınmış bir JSON yedeği seç.',
+      'alert.needName': 'Önce müşteri adını yaz.',
+      'wl.subject': '{plan} bekleme listesi', 'wl.body': 'Merhaba, {plan} planı açıldığında bana haber verin: {email}'
+    },
+    az: {
+      'topbar.text': 'Pro indi ilk ay pulsuzdur. Kart tələb olunur, istədiyin vaxt ləğv edə bilərsən.', 'topbar.link': 'Planlara bax →',
+      'nav.editor': 'Redaktor', 'nav.features': 'Xüsusiyyətlər', 'nav.pricing': 'Qiymətlər', 'nav.faq': 'Suallar', 'nav.cta': 'Pulsuz başla',
+      'hero.eyebrow': 'Frilanserlər və kiçik bizneslər üçün',
+      'hero.title': 'Fakturanı bir dəqiqəyə yaz. <em>Pulunu daha tez al.</em>',
+      'hero.lead': 'Qeydiyyat yox, quraşdırma yox. Faktura, təklif və proformanı brauzerdə hazırla, PDF kimi yüklə, müştərinə göndər. ƏDV və endirim özü hesablanır; məlumatların cihazından çıxmır.',
+      'hero.cta1': 'Faktura yarat <span aria-hidden="true">→</span>', 'hero.cta2': 'Qiymətlərə bax', 'hero.t1': 'Kredit kartı lazım deyil', 'hero.t3': 'Telefonda da işləyir',
+      'art.title': 'FAKTURA', 'art.r1': 'Brend kimliyi', 'art.r1v': '2.500,00 ₼', 'art.r2': 'Veb interfeys', 'art.r2v': '4.200,00 ₼', 'art.r3': 'Sosial media dəsti', 'art.r3v': '1.080,00 ₼',
+      'art.stamp': 'ÖDƏNİLDİ', 'art.total': 'Cəmi', 'art.totalv': '8.721,38 ₼', 'art.chipA': 'PDF hazırdır', 'art.chipB': 'ƏDV avtomatik hesablandı',
+      'app.eyebrow': 'Canlı redaktor', 'app.title': 'Yaz. Bax. Göndər.', 'app.lead': 'Xanaları doldur, sənədin dərhal hazır olsun. Hər dəyişiklik avtomatik olaraq cihazında saxlanılır.',
+      'view.edit': 'Redaktə', 'view.preview': 'Önizləmə',
+      'f.doc': 'Sənəd', 'type.fatura': 'Faktura', 'type.teklif': 'Təklif', 'type.proforma': 'Proforma',
+      'f.number': 'Sənəd nömrəsi', 'f.currency': 'Valyuta',
+      'cur.TRY': '₺ Türk lirəsi', 'cur.AZN': '₼ Azərbaycan manatı', 'cur.USD': '$ ABŞ dolları', 'cur.EUR': '€ Avro', 'cur.GBP': '£ İngilis funt sterlinqi', 'cur.RUB': '₽ Rusiya rublu',
+      'f.date': 'Tarix', 'f.template': 'Şablon', 'tpl.sade': 'Sadə', 'tpl.bant': 'Rəngli zolaq', 'f.accent': 'Vurğu rəngi',
+      'f.you': 'Sənin məlumatların', 'logo.remove': 'Sil', 'f.name': 'Şirkət / ad soyad', 'f.address': 'Ünvan', 'f.tax': 'VÖEN', 'f.contact': 'E-poçt / telefon',
+      'f.client': 'Müştəri', 'client.del': 'Sil', 'client.save': 'Müştərini yadda saxla',
+      'f.items': 'Mallar və xidmətlər', 'item.add': '+ Sətir əlavə et', 'f.discount': 'Ümumi endirim (%)', 'f.notes': 'Qeydlər və ödəniş məlumatı',
+      'btn.new': 'Yeni sənəd', 'btn.dup': 'Kopyasını yarat', 'btn.export': 'Ehtiyat nüsxə (JSON)', 'btn.import': 'Bərpa et (JSON)', 'btn.sample': 'Nümunə ilə doldur', 'btn.pdf': 'PDF yüklə',
+      'hint': 'Açılan pəncərədə təyinat olaraq “PDF kimi saxla” seçimini et. iPhone-da: Paylaş → Çap et → Saxla.',
+      'ph.fromName': 'Məs. Şimal Dizayn Studiyası', 'ph.address': 'Küçə, ev\nŞəhər, ölkə', 'ph.tax': 'VÖEN', 'ph.fromContact': 'salam@email.az', 'ph.toName': 'Məs. Atlas Kofe MMC', 'ph.toContact': 'musteri@email.az', 'ph.notes': 'IBAN, ödəniş şərtləri, təşəkkür qeydi…', 'ph.email': 'salam@email.az',
+      'feat.eyebrow': 'Niyə Kalem', 'feat.title': 'Faktura yazmaq iş deyil, bir an olmalıdır.',
+      'f1h': 'Bir dəqiqəyə hazır', 'f1p': 'Şablon axtarmaq, cədvəldə xana sürüşdürmək yoxdur. Xanaları doldur, sənəd hazırdır.',
+      'f2h': 'Məxfilik birinci gəlir', 'f2p': 'Hesab açmırsan, məlumatlar serverə getmir. Hər şey yalnız sənin brauzerində saxlanılır.',
+      'f3h': 'Altı valyuta', 'f3p': '₺, ₼, $, €, £ və ₽ ilə işlə. Məbləğlər yerli formatda, qəpiyinə qədər göstərilir.',
+      'f4h': 'Daxili kalkulyator', 'f4p': 'Hər sətir üzrə ƏDV, faizlə endirim və yekun məbləğ avtomatik hesablanır.',
+      'f5h': 'PDF və ya kağız', 'f5p': 'Bir toxunuşla A4 PDF al və ya çap et. Səhifədə menyular yox, yalnız sənədin çıxır.',
+      'f6h': 'Cibindən işlə', 'f6p': 'Telefonda da tam redaktor. Təklifi müştərinin yanında hazırla, elə orada göndər.',
+      'steps.eyebrow': 'Necə işləyir', 'steps.title': 'Üç addım. Vəssalam.',
+      's1h': 'Məlumatlarını daxil et', 's1p': 'Şirkət adın, loqon və əlaqə məlumatların bir dəfə yazılır, növbəti sənədlərdə hazır gözləyir.',
+      's2h': 'Sətirləri əlavə et', 's2p': 'Xidmət və ya mallarını yaz; miqdar, qiymət və ƏDV-ni daxil et. Cəmləri Kalem hesablayır.',
+      's3h': 'Yüklə və göndər', 's3p': 'PDF-i yüklə, e-poçtla və ya mesajla göndər. Ödəniş gələndə “Ödənildi” möhürünü vur.',
+      'pr.eyebrow': 'Qiymətlər', 'pr.title': 'Pulsuz başla. Böyüdükcə yüksəlt.', 'pr.lead': 'Redaktorun hamısı pulsuzdur. Pro və Komanda biznesini böyüdənlər üçündür; ilk ay bizdən.',
+      'pr.monthly': 'Aylıq', 'pr.yearly': 'İllik <small>2 ay hədiyyə</small>',
+      'free.name': 'Pulsuz', 'free.desc': 'Dərhal başlamaq istəyən hər kəs üçün.', 'free.period': '/ həmişəlik',
+      'free.f1': 'Limitsiz faktura, təklif və proforma', 'free.f2': 'A4 PDF çıxışı və çap', 'free.f3': '6 valyuta, sətir üzrə ƏDV', 'free.f4': '2 şablon, 6 rəng', 'free.f5': 'Cihazda avtomatik saxlama və JSON ehtiyat nüsxəsi', 'free.f6': 'Yadda saxlanmış müştərilər, bir kliklə kopya', 'free.cta': 'İndi başla',
+      'pro.badge': 'Ən çox seçilən', 'pro.desc': 'Brendini önə çıxarmaq istəyən frilanserlər üçün.',
+      'pro.f1': 'Pulsuz plandakı hər şey', 'pro.f2': '“Kalem ilə hazırlanıb” yazısı olmayan sənədlər', 'pro.f3': 'Müştəri və məhsul siyahısı bütün cihazlarında', 'pro.f4': 'Buludda sənəd tarixçəsi', 'pro.f5': 'Tətbiqdən birbaşa e-poçt göndərişi', 'pro.f6': 'Prioritet dəstək', 'pro.cta': '1 ay pulsuz yoxla',
+      'team.name': 'Komanda', 'team.desc': 'Agentliklər və böyüyən kiçik bizneslər üçün.',
+      'team.f1': 'Pro-dakı hər şey', 'team.f2': '5 istifadəçiyə qədər', 'team.f3': 'Ortaq brend dəsti və şablonlar', 'team.f4': 'Rol və icazə idarəetməsi', 'team.f5': 'Mühasib üçün CSV ixracı', 'team.cta': '1 ay pulsuz yoxla',
+      'faq.eyebrow': 'Suallar', 'faq.title': 'Ən çox soruşulanlar',
+      'q1': 'Həqiqətən pulsuzdur?', 'a1': 'Bəli. Redaktor, limitsiz sənəd və PDF çıxışı pulsuzdur; qeydiyyat və ya kredit kartı tələb olunmur. Pro və Komanda planları Kalem yazısı olmayan sənədlər və komanda imkanları istəyənlər üçündür.',
+      'q2': 'Pulsuz sınaq necə işləyir?', 'a2': 'Pro və ya Komanda planından 30 gün pulsuz istifadə edirsən. Qeydiyyatda kart məlumatı istənilir, amma pul tutulmur; sınaq bitməzdən əvvəl xatırlatma göndərilir. Sınaq müddətində ləğv etsən, heç nə ödəmirsən.',
+      'q3': 'Məlumatlarım harada saxlanılır?', 'a3': 'Yalnız öz brauzerində. Daxil etdiyin heç nə serverə göndərilmir. Brauzer məlumatlarını təmizləsən, sənəd də silinir; vacib sənədlərini PDF və ya JSON ehtiyat nüsxəsi kimi saxla.',
+      'q4': 'PDF-i necə yükləyim?', 'a4': '“PDF yüklə” düyməsinə bas, açılan çap pəncərəsində təyinat olaraq “PDF kimi saxla” seçimini et. iPhone-da Paylaş → Çap et addımlarından sonra Saxla düyməsinə toxun.',
+      'q5': 'Bu sənədlər rəsmi elektron qaimə-fakturanı əvəz edirmi?', 'a5': 'Kalem təklif, proforma və frilanser fakturaları üçün hazırlanıb. Rəsmi elektron qaimə-faktura yazmağa borclusansa, onu səlahiyyətli sistem üzərindən təqdim etməlisən. Əmin deyilsənsə, mühasibinlə məsləhətləş.',
+      'q6': 'Hansı valyuta və vergi dərəcələrindən istifadə edə bilərəm?', 'a6': 'Türk lirəsi, Azərbaycan manatı, ABŞ dolları, avro, İngilis funt sterlinqi və Rusiya rublu. ƏDV dərəcəsini hər sətir üçün ayrıca yaza bilərsən; fərqli dərəcələr sənəddə ayrı sətirlərdə göstərilir.',
+      'final.title': 'Növbəti fakturan bir dəqiqə uzaqdadır.', 'final.lead': 'Qeydiyyat yox, kart yox. İndi yoxla.', 'final.cta': 'Faktura yarat <span aria-hidden="true">→</span>',
+      'foot.text': 'Məlumatların yalnız sənin cihazında saxlanılır.',
+      'wl.text': 'Açılanda ilk xəbəri sən al. E-poçtunu qoy, sənə yazaq.', 'wl.submit': 'Xəbər ver', 'wl.done': 'Təşəkkürlər! Plan açılanda sənə xəbər verəcəyik.',
+      'meta.title': 'Kalem — Bir dəqiqəyə peşəkar faktura və təklif', 'meta.desc': 'Qeydiyyatsız pulsuz faktura, təklif və proforma hazırla, PDF kimi yüklə. ƏDV və endirim avtomatik hesablanır, məlumatların cihazında qalır.',
+      'd.fatura': 'FAKTURA', 'd.teklif': 'TƏKLİF', 'd.proforma': 'PROFORMA',
+      'due.fatura': 'Son ödəniş', 'due.teklif': 'Etibarlıdır', 'due.proforma': 'Son ödəniş',
+      'to.fatura': 'Alıcı', 'to.teklif': 'Kimə', 'to.proforma': 'Alıcı',
+      'tot.fatura': 'Ödəniləcək məbləğ', 'tot.teklif': 'Təklif məbləği', 'tot.proforma': 'Ödəniləcək məbləğ',
+      'stamp.fatura': 'ÖDƏNİLDİ', 'stamp.teklif': 'TƏSDİQLƏNDİ', 'stamp.proforma': 'ÖDƏNİLDİ',
+      'paid.fatura': 'Ödənildi kimi qeyd et', 'paid.teklif': 'Təsdiqləndi kimi qeyd et', 'paid.proforma': 'Ödənildi kimi qeyd et',
+      'doc.no': 'Sənəd №', 'doc.date': 'Tarix',
+      'th.desc': 'Təsvir', 'th.qty': 'Miqdar', 'th.price': 'Vahid qiyməti', 'th.vat': 'ƏDV', 'th.amount': 'Məbləğ',
+      't.sub': 'Aralıq cəm', 't.disc': 'Endirim', 't.vat': 'ƏDV', 't.grand': 'Yekun məbləğ',
+      'doc.notes': 'Qeydlər', 'doc.empty': 'Hələ sətir əlavə edilməyib', 'doc.descPh': 'Təsvir',
+      'ph.company': 'Şirkətinin adı', 'ph.client': 'Müştərinin adı', 'doc.foot': 'Kalem ilə hazırlanıb',
+      'item.descPh': 'Xidmət və ya məhsulun təsviri', 'item.qty': 'Miqdar', 'item.price': 'Vahid qiyməti', 'item.vat': 'ƏDV %', 'item.sum': 'Məbləğ', 'item.del': 'Sətri sil',
+      'logo.ph': 'LOQO', 'logo.upload': 'Loqo yüklə', 'logo.change': 'Dəyişdir',
+      'status.saved': 'Cihazında saxlanıldı', 'status.saving': 'Saxlanılır…', 'status.off': 'Bu brauzerdə avtomatik saxlama bağlıdır',
+      'status.dup': 'Kopya yaradıldı: {n}', 'status.imported': 'Ehtiyat nüsxə bərpa edildi', 'status.clientSaved': 'Müştəri yadda saxlanıldı',
+      'mbar.preview': 'Önizləmə', 'mbar.edit': 'Redaktə',
+      'per.month': '/ ay', 'per.year': '/ il',
+      'pro.note': 'İlk ay pulsuz, sonra {p}. İstədiyin vaxt ləğv et.',
+      'wl.soon': '{plan} tezliklə', 'plan.pro': 'Pro', 'plan.team': 'Komanda',
+      'client.pick': 'Yadda saxlanmış müştərini seç…',
+      'confirm.new': 'Yeni sənəd yaradılsın?\nSənin məlumatların və qeydlərin qalır; müştəri və sətirlər təmizlənir.',
+      'confirm.sample': 'Cari sənədin yerinə nümunə yüklənsin?',
+      'confirm.import': 'Cari sənədin yerinə ehtiyat nüsxə yüklənsin?',
+      'confirm.delClient': '“{name}” yadda saxlanmış müştərilərdən silinsin?',
+      'alert.img': 'Bu şəkil açılmadı. PNG və ya JPG yoxla.',
+      'alert.soon': '{plan} planı tezliklə açılır.',
+      'alert.import': 'Bu fayl oxunmadı. Kalem-dən alınmış JSON ehtiyat nüsxəsini seç.',
+      'alert.needName': 'Əvvəlcə müştərinin adını yaz.',
+      'wl.subject': '{plan} gözləmə siyahısı', 'wl.body': 'Salam, {plan} planı açılanda mənə xəbər verin: {email}'
+    },
+    en: {
+      'topbar.text': 'Pro is now free for your first month. Card required, cancel anytime.', 'topbar.link': 'See plans →',
+      'nav.editor': 'Editor', 'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.cta': 'Start free',
+      'hero.eyebrow': 'For freelancers and small businesses',
+      'hero.title': 'Send an invoice in a minute. <em>Get paid faster.</em>',
+      'hero.lead': 'No sign-up, no setup. Create invoices, quotes and proformas right in your browser, download a PDF and send it to your client. VAT and discounts are calculated for you, and your data never leaves your device.',
+      'hero.cta1': 'Create an invoice <span aria-hidden="true">→</span>', 'hero.cta2': 'See pricing', 'hero.t1': 'No credit card needed', 'hero.t3': 'Works on your phone',
+      'art.title': 'INVOICE', 'art.r1': 'Brand identity', 'art.r1v': '$1,200.00', 'art.r2': 'Website UI', 'art.r2v': '$2,100.00', 'art.r3': 'Social media kit', 'art.r3v': '$600.00',
+      'art.stamp': 'PAID', 'art.total': 'Total', 'art.totalv': '$3,705.00', 'art.chipA': 'PDF ready', 'art.chipB': 'Totals calculated automatically',
+      'app.eyebrow': 'Live editor', 'app.title': 'Write. Preview. Send.', 'app.lead': 'Fill in the fields and your document builds itself. Every change is saved on your device automatically.',
+      'view.edit': 'Edit', 'view.preview': 'Preview',
+      'f.doc': 'Document', 'type.fatura': 'Invoice', 'type.teklif': 'Quote', 'type.proforma': 'Proforma',
+      'f.number': 'Document no.', 'f.currency': 'Currency',
+      'cur.TRY': '₺ Turkish lira', 'cur.AZN': '₼ Azerbaijani manat', 'cur.USD': '$ US dollar', 'cur.EUR': '€ Euro', 'cur.GBP': '£ British pound', 'cur.RUB': '₽ Russian ruble',
+      'f.date': 'Date', 'f.template': 'Template', 'tpl.sade': 'Clean', 'tpl.bant': 'Color band', 'f.accent': 'Accent color',
+      'f.you': 'Your details', 'logo.remove': 'Remove', 'f.name': 'Company / full name', 'f.address': 'Address', 'f.tax': 'Tax ID', 'f.contact': 'Email / phone',
+      'f.client': 'Client', 'client.del': 'Delete', 'client.save': 'Save client',
+      'f.items': 'Line items', 'item.add': '+ Add item', 'f.discount': 'Overall discount (%)', 'f.notes': 'Notes and payment details',
+      'btn.new': 'New document', 'btn.dup': 'Duplicate', 'btn.export': 'Back up (JSON)', 'btn.import': 'Restore (JSON)', 'btn.sample': 'Load example', 'btn.pdf': 'Download PDF',
+      'hint': 'In the print dialog, choose “Save as PDF”. On iPhone: Share → Print → Save.',
+      'ph.fromName': 'e.g. North Design Studio', 'ph.address': 'Street, no.\nCity, country', 'ph.tax': 'Tax ID / VAT no.', 'ph.fromContact': 'you@email.com', 'ph.toName': 'e.g. Atlas Coffee Ltd.', 'ph.toContact': 'client@email.com', 'ph.notes': 'IBAN, payment terms, a thank-you note…', 'ph.email': 'you@email.com',
+      'feat.eyebrow': 'Why Kalem', 'feat.title': 'Invoicing shouldn’t be a chore. It should take a moment.',
+      'f1h': 'Ready in a minute', 'f1p': 'No hunting for templates, no wrestling with spreadsheet cells. Fill in the fields and you’re done.',
+      'f2h': 'Privacy first', 'f2p': 'No account, nothing sent to a server. Everything is stored only in your browser.',
+      'f3h': 'Six currencies', 'f3p': 'Work in ₺, ₼, $, €, £ and ₽. Amounts are formatted the local way, down to the cent.',
+      'f4h': 'A calculator built in', 'f4p': 'Per-line VAT, percentage discounts and the grand total are calculated for you.',
+      'f5h': 'PDF or paper', 'f5p': 'Get an A4 PDF or print with one tap. Only your document is printed, never the menus.',
+      'f6h': 'Works from your pocket', 'f6p': 'The full editor works on your phone. Write the quote at the client’s table and send it right there.',
+      'steps.eyebrow': 'How it works', 'steps.title': 'Three steps. That’s it.',
+      's1h': 'Add your details', 's1p': 'Enter your company name, logo and contact details once; they’re ready for every document after.',
+      's2h': 'Add line items', 's2p': 'List your services or products with quantity, price and VAT. Kalem does the totals.',
+      's3h': 'Download and send', 's3p': 'Download the PDF and send it by email or message. When the money arrives, stamp it “Paid”.',
+      'pr.eyebrow': 'Pricing', 'pr.title': 'Start free. Upgrade as you grow.', 'pr.lead': 'The whole editor is free. Pro and Team are for growing businesses, and your first month is on us.',
+      'pr.monthly': 'Monthly', 'pr.yearly': 'Yearly <small>2 months free</small>',
+      'free.name': 'Free', 'free.desc': 'For anyone who wants to start right now.', 'free.period': '/ forever',
+      'free.f1': 'Unlimited invoices, quotes and proformas', 'free.f2': 'A4 PDF export and printing', 'free.f3': '6 currencies, per-line VAT', 'free.f4': '2 templates, 6 colors', 'free.f5': 'Auto-save on your device and JSON backup', 'free.f6': 'Saved clients, one-click duplicate', 'free.cta': 'Start now',
+      'pro.badge': 'Most popular', 'pro.desc': 'For freelancers who want their brand front and center.',
+      'pro.f1': 'Everything in Free', 'pro.f2': 'Documents without the “Made with Kalem” line', 'pro.f3': 'Clients and products synced across your devices', 'pro.f4': 'Document history in the cloud', 'pro.f5': 'Send by email straight from the app', 'pro.f6': 'Priority support', 'pro.cta': 'Try free for 1 month',
+      'team.name': 'Team', 'team.desc': 'For agencies and growing small businesses.',
+      'team.f1': 'Everything in Pro', 'team.f2': 'Up to 5 users', 'team.f3': 'Shared brand kit and templates', 'team.f4': 'Roles and permissions', 'team.f5': 'CSV export for your accountant', 'team.cta': 'Try free for 1 month',
+      'faq.eyebrow': 'FAQ', 'faq.title': 'Common questions',
+      'q1': 'Is it really free?', 'a1': 'Yes. The editor, unlimited documents and PDF export are free, with no sign-up or credit card. Pro and Team are for people who want documents without the Kalem line and team features.',
+      'q2': 'How does the free trial work?', 'a2': 'You can use Pro or Team free for 30 days. We ask for a card when you sign up but don’t charge it, and you get a reminder before the trial ends. Cancel during the trial and you pay nothing.',
+      'q3': 'Where is my data stored?', 'a3': 'Only in your own browser. Nothing you type is sent to a server. If you clear your browser data the document is deleted too, so keep important documents as PDFs or JSON backups.',
+      'q4': 'How do I download the PDF?', 'a4': 'Tap “Download PDF” and choose “Save as PDF” as the destination in the print dialog. On iPhone, tap Save after Share → Print.',
+      'q5': 'Do these documents count as official invoices?', 'a5': 'Kalem is built for quotes, proformas and freelancer invoices. If you’re required to issue official e-invoices, issue them through the authorized system. If you’re not sure, ask your accountant.',
+      'q6': 'Which currencies and tax rates can I use?', 'a6': 'Turkish lira, Azerbaijani manat, US dollar, euro, British pound and Russian ruble. You can set a VAT rate per line item, and different rates appear on separate lines.',
+      'final.title': 'Your next invoice is a minute away.', 'final.lead': 'No sign-up, no card. Try it now.', 'final.cta': 'Create an invoice <span aria-hidden="true">→</span>',
+      'foot.text': 'Your data is stored only on your device.',
+      'wl.text': 'Be the first to know when it opens. Leave your email and we’ll write to you.', 'wl.submit': 'Notify me', 'wl.done': 'Thanks! We’ll let you know when the plan opens.',
+      'meta.title': 'Kalem — Professional invoices and quotes in a minute', 'meta.desc': 'Create free invoices, quotes and proformas without signing up and download them as PDFs. VAT and discounts are calculated automatically; your data stays on your device.',
+      'd.fatura': 'INVOICE', 'd.teklif': 'QUOTE', 'd.proforma': 'PROFORMA',
+      'due.fatura': 'Due date', 'due.teklif': 'Valid until', 'due.proforma': 'Due date',
+      'to.fatura': 'Billed to', 'to.teklif': 'Prepared for', 'to.proforma': 'Buyer',
+      'tot.fatura': 'Amount due', 'tot.teklif': 'Quote total', 'tot.proforma': 'Amount due',
+      'stamp.fatura': 'PAID', 'stamp.teklif': 'ACCEPTED', 'stamp.proforma': 'PAID',
+      'paid.fatura': 'Mark as paid', 'paid.teklif': 'Mark as accepted', 'paid.proforma': 'Mark as paid',
+      'doc.no': 'Document no.', 'doc.date': 'Date',
+      'th.desc': 'Description', 'th.qty': 'Qty', 'th.price': 'Unit price', 'th.vat': 'VAT', 'th.amount': 'Amount',
+      't.sub': 'Subtotal', 't.disc': 'Discount', 't.vat': 'VAT', 't.grand': 'Total',
+      'doc.notes': 'Notes', 'doc.empty': 'No items yet', 'doc.descPh': 'Description',
+      'ph.company': 'Your company', 'ph.client': 'Client name', 'doc.foot': 'Made with Kalem',
+      'item.descPh': 'Service or product description', 'item.qty': 'Qty', 'item.price': 'Unit price', 'item.vat': 'VAT %', 'item.sum': 'Amount', 'item.del': 'Delete item',
+      'logo.ph': 'LOGO', 'logo.upload': 'Upload logo', 'logo.change': 'Change',
+      'status.saved': 'Saved on your device', 'status.saving': 'Saving…', 'status.off': 'Auto-save is off in this browser',
+      'status.dup': 'Copy created: {n}', 'status.imported': 'Backup restored', 'status.clientSaved': 'Client saved',
+      'mbar.preview': 'Preview', 'mbar.edit': 'Edit',
+      'per.month': '/ month', 'per.year': '/ year',
+      'pro.note': 'First month free, then {p}. Cancel anytime.',
+      'wl.soon': '{plan} is coming soon', 'plan.pro': 'Pro', 'plan.team': 'Team',
+      'client.pick': 'Choose a saved client…',
+      'confirm.new': 'Create a new document?\nYour details and notes are kept; the client and line items are cleared.',
+      'confirm.sample': 'Replace the current document with the example?',
+      'confirm.import': 'Replace the current document with the backup?',
+      'confirm.delClient': 'Remove “{name}” from saved clients?',
+      'alert.img': 'This image couldn’t be opened. Try a PNG or JPG.',
+      'alert.soon': 'The {plan} plan is opening soon.',
+      'alert.import': 'This file couldn’t be read. Choose a JSON backup exported from Kalem.',
+      'alert.needName': 'Enter the client’s name first.',
+      'wl.subject': '{plan} waitlist', 'wl.body': 'Hi, please let me know when the {plan} plan opens: {email}'
+    },
+    ru: {
+      'topbar.text': 'Pro теперь бесплатно на первый месяц. Нужна карта, отмена в любой момент.', 'topbar.link': 'Тарифы →',
+      'nav.editor': 'Редактор', 'nav.features': 'Возможности', 'nav.pricing': 'Тарифы', 'nav.faq': 'Вопросы', 'nav.cta': 'Начать бесплатно',
+      'hero.eyebrow': 'Для фрилансеров и малого бизнеса',
+      'hero.title': 'Выставьте счёт за минуту. <em>Получайте оплату быстрее.</em>',
+      'hero.lead': 'Без регистрации и установки. Создавайте счета, коммерческие предложения и проформы прямо в браузере, скачивайте PDF и отправляйте клиенту. НДС и скидки считаются сами, а ваши данные не покидают устройство.',
+      'hero.cta1': 'Создать счёт <span aria-hidden="true">→</span>', 'hero.cta2': 'Посмотреть тарифы', 'hero.t1': 'Без банковской карты', 'hero.t3': 'Работает на телефоне',
+      'art.title': 'СЧЁТ', 'art.r1': 'Фирменный стиль', 'art.r1v': '45 000,00 ₽', 'art.r2': 'Интерфейс сайта', 'art.r2v': '80 000,00 ₽', 'art.r3': 'Шаблоны для соцсетей', 'art.r3v': '30 000,00 ₽',
+      'art.stamp': 'ОПЛАЧЕНО', 'art.total': 'Итого', 'art.totalv': '147 250,00 ₽', 'art.chipA': 'PDF готов', 'art.chipB': 'Итоги посчитаны автоматически',
+      'app.eyebrow': 'Живой редактор', 'app.title': 'Пишите. Смотрите. Отправляйте.', 'app.lead': 'Заполните поля, и документ соберётся сам. Все изменения автоматически сохраняются на вашем устройстве.',
+      'view.edit': 'Редактировать', 'view.preview': 'Просмотр',
+      'f.doc': 'Документ', 'type.fatura': 'Счёт', 'type.teklif': 'Предложение', 'type.proforma': 'Проформа',
+      'f.number': 'Номер', 'f.currency': 'Валюта',
+      'cur.TRY': '₺ Турецкая лира', 'cur.AZN': '₼ Азербайджанский манат', 'cur.USD': '$ Доллар США', 'cur.EUR': '€ Евро', 'cur.GBP': '£ Фунт стерлингов', 'cur.RUB': '₽ Российский рубль',
+      'f.date': 'Дата', 'f.template': 'Шаблон', 'tpl.sade': 'Строгий', 'tpl.bant': 'Цветная шапка', 'f.accent': 'Цвет акцента',
+      'f.you': 'Ваши данные', 'logo.remove': 'Удалить', 'f.name': 'Компания / ФИО', 'f.address': 'Адрес', 'f.tax': 'ИНН', 'f.contact': 'Email / телефон',
+      'f.client': 'Клиент', 'client.del': 'Удалить', 'client.save': 'Сохранить клиента',
+      'f.items': 'Позиции', 'item.add': '+ Добавить позицию', 'f.discount': 'Общая скидка (%)', 'f.notes': 'Примечания и реквизиты',
+      'btn.new': 'Новый документ', 'btn.dup': 'Создать копию', 'btn.export': 'Резервная копия (JSON)', 'btn.import': 'Восстановить (JSON)', 'btn.sample': 'Заполнить примером', 'btn.pdf': 'Скачать PDF',
+      'hint': 'В окне печати выберите «Сохранить как PDF». На iPhone: Поделиться → Напечатать → Сохранить.',
+      'ph.fromName': 'Например, Студия «Север»', 'ph.address': 'Улица, дом\nГород, страна', 'ph.tax': 'ИНН / налоговый номер', 'ph.fromContact': 'you@email.com', 'ph.toName': 'Например, ООО «Атлас Кофе»', 'ph.toContact': 'client@email.com', 'ph.notes': 'Реквизиты, условия оплаты, благодарность…', 'ph.email': 'you@email.com',
+      'feat.eyebrow': 'Почему Kalem', 'feat.title': 'Выставить счёт должно быть делом одной минуты.',
+      'f1h': 'Готово за минуту', 'f1p': 'Не нужно искать шаблоны и двигать ячейки в таблице. Заполните поля, и документ готов.',
+      'f2h': 'Конфиденциальность прежде всего', 'f2p': 'Без аккаунта, ничего не отправляется на сервер. Всё хранится только в вашем браузере.',
+      'f3h': 'Шесть валют', 'f3p': 'Работайте в ₺, ₼, $, €, £ и ₽. Суммы отображаются в привычном формате, до копейки.',
+      'f4h': 'Встроенный калькулятор', 'f4p': 'НДС по каждой позиции, скидка в процентах и итоговая сумма считаются автоматически.',
+      'f5h': 'PDF или бумага', 'f5p': 'Получите PDF формата A4 или распечатайте в одно касание. На странице только документ, без меню.',
+      'f6h': 'Работает с телефона', 'f6p': 'Полноценный редактор и на телефоне. Подготовьте предложение прямо у клиента и сразу отправьте.',
+      'steps.eyebrow': 'Как это работает', 'steps.title': 'Три шага. И всё.',
+      's1h': 'Введите свои данные', 's1p': 'Название компании, логотип и контакты вводятся один раз и ждут вас в следующих документах.',
+      's2h': 'Добавьте позиции', 's2p': 'Укажите услуги или товары, количество, цену и НДС. Итоги Kalem посчитает сам.',
+      's3h': 'Скачайте и отправьте', 's3p': 'Скачайте PDF и отправьте по почте или в мессенджере. Когда придёт оплата, поставьте штамп «Оплачено».',
+      'pr.eyebrow': 'Тарифы', 'pr.title': 'Начните бесплатно. Растите вместе с Kalem.', 'pr.lead': 'Весь редактор бесплатный. Pro и «Команда» для тех, кто развивает бизнес, и первый месяц за наш счёт.',
+      'pr.monthly': 'Помесячно', 'pr.yearly': 'За год <small>2 месяца в подарок</small>',
+      'free.name': 'Бесплатный', 'free.desc': 'Для всех, кто хочет начать прямо сейчас.', 'free.period': '/ навсегда',
+      'free.f1': 'Неограниченно счетов, предложений и проформ', 'free.f2': 'Экспорт в PDF A4 и печать', 'free.f3': '6 валют, НДС по позициям', 'free.f4': '2 шаблона, 6 цветов', 'free.f5': 'Автосохранение на устройстве и резервная копия JSON', 'free.f6': 'Сохранённые клиенты, копия в один клик', 'free.cta': 'Начать',
+      'pro.badge': 'Самый популярный', 'pro.desc': 'Для фрилансеров, которым важен собственный бренд.',
+      'pro.f1': 'Всё из бесплатного тарифа', 'pro.f2': 'Документы без надписи «Сделано в Kalem»', 'pro.f3': 'Клиенты и товары синхронизируются между устройствами', 'pro.f4': 'История документов в облаке', 'pro.f5': 'Отправка по email прямо из приложения', 'pro.f6': 'Приоритетная поддержка', 'pro.cta': '1 месяц бесплатно',
+      'team.name': 'Команда', 'team.desc': 'Для агентств и растущего малого бизнеса.',
+      'team.f1': 'Всё из Pro', 'team.f2': 'До 5 пользователей', 'team.f3': 'Общий бренд-кит и шаблоны', 'team.f4': 'Роли и права доступа', 'team.f5': 'Экспорт в CSV для бухгалтера', 'team.cta': '1 месяц бесплатно',
+      'faq.eyebrow': 'Вопросы', 'faq.title': 'Частые вопросы',
+      'q1': 'Это правда бесплатно?', 'a1': 'Да. Редактор, неограниченное число документов и экспорт в PDF бесплатны, без регистрации и карты. Pro и «Команда» для тех, кому нужны документы без надписи Kalem и командные функции.',
+      'q2': 'Как работает пробный период?', 'a2': 'Pro или «Команду» можно 30 дней использовать бесплатно. При регистрации мы просим карту, но не списываем деньги, а перед окончанием пробного периода присылаем напоминание. Отмените подписку в течение пробного периода, и вы ничего не заплатите.',
+      'q3': 'Где хранятся мои данные?', 'a3': 'Только в вашем браузере. Ничего из введённого не отправляется на сервер. Если очистить данные браузера, документ тоже удалится, поэтому храните важные документы в PDF или резервной копии JSON.',
+      'q4': 'Как скачать PDF?', 'a4': 'Нажмите «Скачать PDF» и в окне печати выберите «Сохранить как PDF». На iPhone после «Поделиться → Напечатать» нажмите «Сохранить».',
+      'q5': 'Заменяют ли эти документы официальный счёт-фактуру?', 'a5': 'Kalem создан для коммерческих предложений, проформ и счетов фрилансеров. Если вы обязаны выставлять официальные электронные счета-фактуры, оформляйте их через уполномоченную систему. Если не уверены, посоветуйтесь с бухгалтером.',
+      'q6': 'Какие валюты и ставки налога доступны?', 'a6': 'Турецкая лира, азербайджанский манат, доллар США, евро, фунт стерлингов и российский рубль. Ставку НДС можно задать для каждой позиции, разные ставки показываются отдельными строками.',
+      'final.title': 'Ваш следующий счёт будет готов через минуту.', 'final.lead': 'Без регистрации и карты. Попробуйте сейчас.', 'final.cta': 'Создать счёт <span aria-hidden="true">→</span>',
+      'foot.text': 'Ваши данные хранятся только на вашем устройстве.',
+      'wl.text': 'Узнайте первым, когда тариф откроется. Оставьте email, и мы напишем.', 'wl.submit': 'Сообщить мне', 'wl.done': 'Спасибо! Мы сообщим, когда тариф откроется.',
+      'meta.title': 'Kalem — профессиональные счета и предложения за минуту', 'meta.desc': 'Создавайте бесплатные счета, коммерческие предложения и проформы без регистрации и скачивайте их в PDF. НДС и скидки считаются автоматически, данные остаются на вашем устройстве.',
+      'd.fatura': 'СЧЁТ', 'd.teklif': 'ПРЕДЛОЖЕНИЕ', 'd.proforma': 'СЧЁТ-ПРОФОРМА',
+      'due.fatura': 'Оплатить до', 'due.teklif': 'Действует до', 'due.proforma': 'Оплатить до',
+      'to.fatura': 'Плательщик', 'to.teklif': 'Для', 'to.proforma': 'Покупатель',
+      'tot.fatura': 'К оплате', 'tot.teklif': 'Сумма предложения', 'tot.proforma': 'К оплате',
+      'stamp.fatura': 'ОПЛАЧЕНО', 'stamp.teklif': 'ПРИНЯТО', 'stamp.proforma': 'ОПЛАЧЕНО',
+      'paid.fatura': 'Отметить как оплаченный', 'paid.teklif': 'Отметить как принятое', 'paid.proforma': 'Отметить как оплаченный',
+      'doc.no': 'Номер', 'doc.date': 'Дата',
+      'th.desc': 'Описание', 'th.qty': 'Кол-во', 'th.price': 'Цена', 'th.vat': 'НДС', 'th.amount': 'Сумма',
+      't.sub': 'Подытог', 't.disc': 'Скидка', 't.vat': 'НДС', 't.grand': 'Итого',
+      'doc.notes': 'Примечания', 'doc.empty': 'Позиции ещё не добавлены', 'doc.descPh': 'Описание',
+      'ph.company': 'Название компании', 'ph.client': 'Имя клиента', 'doc.foot': 'Сделано в Kalem',
+      'item.descPh': 'Описание услуги или товара', 'item.qty': 'Кол-во', 'item.price': 'Цена', 'item.vat': 'НДС %', 'item.sum': 'Сумма', 'item.del': 'Удалить позицию',
+      'logo.ph': 'ЛОГО', 'logo.upload': 'Загрузить логотип', 'logo.change': 'Заменить',
+      'status.saved': 'Сохранено на устройстве', 'status.saving': 'Сохранение…', 'status.off': 'Автосохранение в этом браузере отключено',
+      'status.dup': 'Копия создана: {n}', 'status.imported': 'Резервная копия восстановлена', 'status.clientSaved': 'Клиент сохранён',
+      'mbar.preview': 'Просмотр', 'mbar.edit': 'Редактировать',
+      'per.month': '/ мес.', 'per.year': '/ год',
+      'pro.note': 'Первый месяц бесплатно, затем {p}, отмена в любой момент.',
+      'wl.soon': '{plan} скоро откроется', 'plan.pro': 'Pro', 'plan.team': 'Команда',
+      'client.pick': 'Выбрать сохранённого клиента…',
+      'confirm.new': 'Создать новый документ?\nВаши данные и примечания сохранятся, клиент и позиции будут очищены.',
+      'confirm.sample': 'Заменить текущий документ примером?',
+      'confirm.import': 'Заменить текущий документ резервной копией?',
+      'confirm.delClient': 'Удалить «{name}» из сохранённых клиентов?',
+      'alert.img': 'Не удалось открыть изображение. Попробуйте PNG или JPG.',
+      'alert.soon': 'Тариф «{plan}» скоро откроется.',
+      'alert.import': 'Не удалось прочитать файл. Выберите резервную копию JSON из Kalem.',
+      'alert.needName': 'Сначала введите имя клиента.',
+      'wl.subject': 'Лист ожидания: {plan}', 'wl.body': 'Здравствуйте, сообщите мне, когда откроется тариф {plan}: {email}'
+    }
+  };
+
+  const SAMPLES = {
+    tr: {
+      currency: 'TRY',
+      fromName: 'Deniz Yılmaz Tasarım', fromAddress: 'Moda Cad. No: 12\nKadıköy, İstanbul', fromTax: 'VKN 1234567890', fromContact: 'merhaba@denizyilmaz.example',
+      toName: 'Atlas Kahve Ltd. Şti.', toAddress: 'Bağdat Cad. No: 250\nMaltepe, İstanbul', toTax: 'VKN 9876543210', toContact: 'finans@atlaskahve.example',
+      items: [
+        { desc: 'Marka kimliği tasarımı', qty: '1', price: '18000', vat: '20' },
+        { desc: 'Web sitesi arayüz tasarımı (8 sayfa)', qty: '1', price: '32000', vat: '20' },
+        { desc: 'Sosyal medya şablon seti', qty: '12', price: '750', vat: '20' }
+      ],
+      discount: '5',
+      notes: 'Ödeme: IBAN TR00 0000 0000 0000 0000 0000 00 (Deniz Yılmaz)\nLütfen açıklamaya belge numarasını yazın. Teşekkürler!'
+    },
+    az: {
+      currency: 'AZN',
+      fromName: 'Şimal Dizayn Studiyası', fromAddress: 'Nizami küç. 12\nBakı, Azərbaycan', fromTax: 'VÖEN 1234567890', fromContact: 'salam@simaldizayn.example',
+      toName: 'Atlas Kofe MMC', toAddress: 'Neftçilər pr. 250\nBakı, Azərbaycan', toTax: 'VÖEN 9876543210', toContact: 'maliyye@atlaskofe.example',
+      items: [
+        { desc: 'Brend kimliyinin hazırlanması', qty: '1', price: '2500', vat: '18' },
+        { desc: 'Veb sayt interfeysinin dizaynı (8 səhifə)', qty: '1', price: '4200', vat: '18' },
+        { desc: 'Sosial media şablon dəsti', qty: '12', price: '90', vat: '18' }
+      ],
+      discount: '5',
+      notes: 'Ödəniş: IBAN AZ00 XXXX 0000 0000 0000 0000 0000 (Şimal Dizayn)\nZəhmət olmasa, təyinatda sənəd nömrəsini yazın. Təşəkkür edirik!'
+    },
+    en: {
+      currency: 'USD',
+      fromName: 'North Design Studio', fromAddress: '12 Moda St.\nIstanbul, Türkiye', fromTax: 'Tax ID 1234567890', fromContact: 'hello@northdesign.example',
+      toName: 'Atlas Coffee Ltd.', toAddress: '250 Harbour Rd.\nLondon, United Kingdom', toTax: 'VAT GB000000000', toContact: 'accounts@atlascoffee.example',
+      items: [
+        { desc: 'Brand identity design', qty: '1', price: '1200', vat: '0' },
+        { desc: 'Website UI design (8 pages)', qty: '1', price: '2100', vat: '0' },
+        { desc: 'Social media template set', qty: '12', price: '50', vat: '0' }
+      ],
+      discount: '5',
+      notes: 'Payment: IBAN TR00 0000 0000 0000 0000 0000 00 · SWIFT XXXXTRIS\nPlease include the invoice number in the payment reference. Thank you!'
+    },
+    ru: {
+      currency: 'RUB',
+      fromName: 'Студия «Север»', fromAddress: 'ул. Тверская, 12\nМосква, Россия', fromTax: 'ИНН 1234567890', fromContact: 'hello@sever.example',
+      toName: 'ООО «Атлас Кофе»', toAddress: 'Невский пр., 250\nСанкт-Петербург, Россия', toTax: 'ИНН 9876543210', toContact: 'buh@atlascoffee.example',
+      items: [
+        { desc: 'Разработка фирменного стиля', qty: '1', price: '45000', vat: '0' },
+        { desc: 'Дизайн интерфейса сайта (8 страниц)', qty: '1', price: '80000', vat: '0' },
+        { desc: 'Набор шаблонов для соцсетей', qty: '12', price: '2500', vat: '0' }
+      ],
+      discount: '5',
+      notes: 'Оплата: р/с 00000000000000000000, БИК 000000000\nПожалуйста, укажите номер счёта в назначении платежа. Спасибо!'
+    }
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const STORE_KEY = 'kalem.doc.v1';
+  const LANG_KEY = 'kalem.lang';
+  const CLIENTS_KEY = 'kalem.clients.v1';
+  const LANGS = ['tr', 'az', 'en', 'ru'];
+  const LOCALES = { tr: 'tr-TR', az: 'az-AZ', en: 'en-US', ru: 'ru-RU' };
+  const DEFAULT_CURRENCY = { tr: 'TRY', az: 'AZN', en: 'USD', ru: 'RUB' };
+  const DEFAULT_VAT = { tr: '20', az: '18', en: '0', ru: '0' };
+  const CURRENCIES = ['TRY', 'AZN', 'USD', 'EUR', 'GBP', 'RUB'];
+  const TEMPLATES = ['sade', 'bant'];
+  const DOC_TYPES = ['fatura', 'teklif', 'proforma'];
+  const DOC_W = 794;
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  };
+
+  function pickLang() {
+    let q = '';
+    try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { q = ''; }
+    if (LANGS.includes(q)) return q;
+    const saved = store.get(LANG_KEY);
+    if (LANGS.includes(saved)) return saved;
+    const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(x => String(x).toLowerCase().slice(0, 2));
+    for (const p of prefs) if (LANGS.includes(p)) return p;
+    return 'en';
+  }
+
+  let lang = pickLang();
+  const loc = () => LOCALES[lang];
+  function t(k, vars) {
+    let s = I18N[lang] && I18N[lang][k] != null ? I18N[lang][k] : (I18N.tr[k] != null ? I18N.tr[k] : k);
+    if (vars) Object.keys(vars).forEach(v => { s = s.split(`{${v}}`).join(vars[v]); });
+    return s;
+  }
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const addDays = (d, n) => { const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; };
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  function parseISO(v) {
+    const p = String(v || '').split('-').map(Number);
+    if (p.length !== 3 || p.some(x => !Number.isFinite(x))) return null;
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function num(v) {
+    let s = String(v == null ? '' : v).trim().replace(/\s/g, '');
+    if (!s) return 0;
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    else s = s.replace(',', '.');
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  const SYMBOLS = { TRY: '₺', AZN: '₼', USD: '$', EUR: '€', GBP: '£', RUB: '₽' };
+  const AZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+  const fmtCache = {};
+  function money(n) {
+    const v0 = Math.round((Number.isFinite(n) ? n : 0) * 100) / 100;
+    if (lang === 'az') {
+      if (!fmtCache.az2) fmtCache.az2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const abs = fmtCache.az2.format(Math.abs(v0));
+      return `${v0 < 0 ? '-' : ''}${abs} ${SYMBOLS[state.currency] || state.currency}`;
+    }
+    const key = `${loc()}|${state.currency}`;
+    if (!fmtCache[key]) {
+      try { fmtCache[key] = new Intl.NumberFormat(loc(), { style: 'currency', currency: state.currency, currencyDisplay: 'narrowSymbol' }); }
+      catch (e) { fmtCache[key] = new Intl.NumberFormat(loc(), { style: 'currency', currency: state.currency }); }
+    }
+    return fmtCache[key].format(v0 || 0);
+  }
+  function fmtNum(n) {
+    const l = lang === 'az' ? 'tr-TR' : loc();
+    const key = `n|${l}`;
+    if (!fmtCache[key]) fmtCache[key] = new Intl.NumberFormat(l, { maximumFractionDigits: 3 });
+    return fmtCache[key].format(n || 0);
+  }
+  function fmtDate(v) {
+    if (!v) return '—';
+    const d = parseISO(v);
+    if (!d) return esc(v);
+    if (lang === 'az') return `${d.getDate()} ${AZ_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    return d.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  const pct = n => (lang === 'tr' || lang === 'az' ? `%${fmtNum(n)}` : `${fmtNum(n)}%`);
+  const newItem = vat => ({ desc: '', qty: '1', price: '', vat: String(vat == null ? DEFAULT_VAT[lang] : vat) });
+
+  function blank() {
+    const now = new Date();
+    return {
+      type: 'fatura', number: `${now.getFullYear()}-001`, date: isoDate(now), due: isoDate(addDays(now, 14)),
+      currency: DEFAULT_CURRENCY[lang], template: 'sade', accent: '#0E5E4B', paid: false,
+      logo: '', fromName: '', fromAddress: '', fromTax: '', fromContact: '',
+      toName: '', toAddress: '', toTax: '', toContact: '',
+      items: [newItem()], discount: '', notes: ''
+    };
+  }
+
+  function sample() {
+    const s = JSON.parse(JSON.stringify(SAMPLES[lang]));
+    return Object.assign(blank(), s);
+  }
+
+  function sanitize(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    const s = Object.assign(blank(), o);
+    ['number', 'date', 'due', 'logo', 'fromName', 'fromAddress', 'fromTax', 'fromContact', 'toName', 'toAddress', 'toTax', 'toContact', 'discount', 'notes']
+      .forEach(k => { s[k] = s[k] == null ? '' : String(s[k]); });
+    if (!DOC_TYPES.includes(s.type)) s.type = 'fatura';
+    if (!CURRENCIES.includes(s.currency)) s.currency = DEFAULT_CURRENCY[lang];
+    if (!TEMPLATES.includes(s.template)) s.template = 'sade';
+    if (!/^#[0-9a-f]{6}$/i.test(s.accent)) s.accent = '#0E5E4B';
+    if (!/^data:image\/(png|jpeg|jpg|gif|webp);base64,[a-z0-9+/=]+$/i.test(s.logo)) s.logo = '';
+    s.paid = !!s.paid;
+    s.items = (Array.isArray(s.items) ? s.items : []).filter(i => i && typeof i === 'object').slice(0, 500).map(i => ({
+      desc: String(i.desc == null ? '' : i.desc), qty: String(i.qty == null ? '' : i.qty),
+      price: String(i.price == null ? '' : i.price), vat: String(i.vat == null ? '' : i.vat)
+    }));
+    if (!s.items.length) s.items = [newItem()];
+    Object.keys(s).forEach(k => { if (!(k in blank())) delete s[k]; });
+    return s;
+  }
+
+  function load() {
+    const raw = store.get(STORE_KEY);
+    if (raw) {
+      try { const s = sanitize(JSON.parse(raw)); if (s) return s; } catch (e) { return sample(); }
+    }
+    return sample();
+  }
+
+  function loadClients() {
+    try {
+      const a = JSON.parse(store.get(CLIENTS_KEY) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(c => c && typeof c === 'object' && String(c.name || '').trim()).map((c, i) => ({
+        id: String(c.id || `c${Date.now().toString(36)}${i}`),
+        name: String(c.name).trim(), address: String(c.address || ''), tax: String(c.tax || ''), contact: String(c.contact || '')
+      }));
+    } catch (e) { return []; }
+  }
+
+  let state = null;
+  let clients = loadClients();
+  let billing = 'monthly';
+  let flashMsg = '';
+
+  const editor = $('#editor');
+  const itemsEl = $('#items');
+  const docEl = $('#doc');
+  const docFit = $('#docFit');
+  const stage = $('#stage');
+  const appEl = $('#app');
+  const statusEl = $('#saveStatus');
+  const printRoot = $('#print-root');
+  const pickEl = $('#clientPick');
+
+  function snapshotTr() {
+    const d = I18N.tr;
+    $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k] == null) d[k] = el.innerHTML.trim(); });
+    $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (d[k] == null) d[k] = el.getAttribute('placeholder') || ''; });
+    d['meta.title'] = document.title;
+    const md = $('meta[name="description"]');
+    d['meta.desc'] = md ? md.getAttribute('content') : '';
+  }
+
+  let saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    statusEl.textContent = t('status.saving');
+    saveTimer = setTimeout(() => {
+      const ok = store.set(STORE_KEY, JSON.stringify(state));
+      statusEl.textContent = ok ? (flashMsg || t('status.saved')) : t('status.off');
+      flashMsg = '';
+    }, 350);
+  }
+
+  function calc() {
+    const d = clamp(num(state.discount), 0, 100) / 100;
+    let sub = 0;
+    const vatByRate = new Map();
+    const lines = state.items.map(it => {
+      const q = num(it.qty), p = num(it.price), v = num(it.vat);
+      const net = q * p;
+      sub += net;
+      const vat = net * (1 - d) * v / 100;
+      if (v !== 0) vatByRate.set(v, (vatByRate.get(v) || 0) + vat);
+      return { q, p, v, net };
+    });
+    const disc = sub * d;
+    let vat = 0;
+    vatByRate.forEach(x => { vat += x; });
+    const rates = Array.from(vatByRate.entries()).sort((a, b) => b[0] - a[0]);
+    return { lines, sub, disc, dPct: d * 100, rates, vat, total: sub - disc + vat };
+  }
+
+  function party(name, addr, tax, contact, ph) {
+    return `<div class="d-name">${name.trim() ? esc(name) : `<span class="ph">${esc(ph)}</span>`}</div>` +
+      (addr.trim() ? `<div class="d-small pre">${esc(addr)}</div>` : '') +
+      (tax.trim() ? `<div class="d-small">${esc(tax)}</div>` : '') +
+      (contact.trim() ? `<div class="d-small">${esc(contact)}</div>` : '');
+  }
+
+  function renderDoc(c) {
+    const s = state, ty = s.type;
+    const title = t(`d.${ty}`);
+    const rows = s.items.map((it, i) => ({ it, l: c.lines[i] })).filter(r => r.it.desc.trim() || r.l.net);
+    const body = rows.length
+      ? rows.map(({ it, l }) => `<tr>
+          <td>${it.desc.trim() ? esc(it.desc) : `<span class="ph">${esc(t('doc.descPh'))}</span>`}</td>
+          <td class="num">${fmtNum(l.q)}</td>
+          <td class="num">${money(l.p)}</td>
+          <td class="num">${pct(l.v)}</td>
+          <td class="num">${money(l.net)}</td></tr>`).join('')
+      : `<tr><td colspan="5" class="empty ph">${esc(t('doc.empty'))}</td></tr>`;
+
+    const totals = [`<div class="r"><span>${esc(t('t.sub'))}</span><b>${money(c.sub)}</b></div>`];
+    if (c.disc > 0) totals.push(`<div class="r"><span>${esc(t('t.disc'))} (${pct(c.dPct)})</span><b>−${money(c.disc)}</b></div>`);
+    c.rates.forEach(([rate, amt]) => totals.push(`<div class="r"><span>${esc(t('t.vat'))} (${pct(rate)})</span><b>${money(amt)}</b></div>`));
+    totals.push(`<div class="r g"><span>${esc(t('t.grand'))}</span><b>${money(c.total)}</b></div>`);
+
+    docEl.className = `doc tpl-${s.template}`;
+    docEl.lang = lang;
+    docEl.style.setProperty('--doc-accent', s.accent);
+    docEl.innerHTML = `
+      <div class="d-head">
+        <div class="d-from">
+          ${s.logo ? `<img class="d-logo" src="${esc(s.logo)}" alt="">` : ''}
+          ${party(s.fromName, s.fromAddress, s.fromTax, s.fromContact, t('ph.company'))}
+        </div>
+        <div class="d-titlebox">
+          <div class="d-title${title.length > 9 ? ' long' : ''}">${esc(title)}</div>
+          <table class="d-meta"><tbody>
+            <tr><th>${esc(t('doc.no'))}</th><td>${s.number.trim() ? esc(s.number) : '—'}</td></tr>
+            <tr><th>${esc(t('doc.date'))}</th><td>${fmtDate(s.date)}</td></tr>
+            <tr><th>${esc(t(`due.${ty}`))}</th><td>${fmtDate(s.due)}</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="d-parties">
+        <div class="d-to"><div class="d-label">${esc(t(`to.${ty}`))}</div>${party(s.toName, s.toAddress, s.toTax, s.toContact, t('ph.client'))}</div>
+        <div class="d-due"><div class="d-label">${esc(t(`tot.${ty}`))}</div><div class="d-big">${money(c.total)}</div></div>
+      </div>
+      <table class="d-items">
+        <thead><tr><th>${esc(t('th.desc'))}</th><th class="num">${esc(t('th.qty'))}</th><th class="num">${esc(t('th.price'))}</th><th class="num">${esc(t('th.vat'))}</th><th class="num">${esc(t('th.amount'))}</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+      <div class="d-sumwrap">
+        ${s.paid ? `<div class="d-stamp">${esc(t(`stamp.${ty}`))}</div>` : ''}
+        <div class="d-totals">${totals.join('')}</div>
+      </div>
+      ${s.notes.trim() ? `<div class="d-notes"><div class="d-label">${esc(t('doc.notes'))}</div><div class="pre">${esc(s.notes)}</div></div>` : ''}
+      <div class="d-foot">${esc(t('doc.foot'))}</div>`;
+
+    const img = docEl.querySelector('img');
+    if (img && !img.complete) img.addEventListener('load', fit, { once: true });
+    fit();
+  }
+
+  function fit() {
+    const cs = getComputedStyle(stage);
+    const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(w > 0)) return;
+    const s = Math.min(1, w / DOC_W);
+    docEl.style.transform = `scale(${s})`;
+    docFit.style.width = `${DOC_W * s}px`;
+    docFit.style.height = `${docEl.offsetHeight * s}px`;
+  }
+
+  function renderItems() {
+    itemsEl.innerHTML = state.items.map((it, i) => `
+      <div class="item" data-idx="${i}">
+        <div class="item-top">
+          <input class="in" data-field="desc" value="${esc(it.desc)}" placeholder="${esc(t('item.descPh'))}" aria-label="${esc(t('item.descPh'))} ${i + 1}">
+          <button type="button" class="icon-btn" data-remove aria-label="${esc(t('item.del'))} ${i + 1}">×</button>
+        </div>
+        <div class="item-grid">
+          <label><span>${esc(t('item.qty'))}</span><input class="in" data-field="qty" value="${esc(it.qty)}" inputmode="decimal" placeholder="1"></label>
+          <label><span>${esc(t('item.price'))}</span><input class="in" data-field="price" value="${esc(it.price)}" inputmode="decimal" placeholder="0,00"></label>
+          <label><span>${esc(t('item.vat'))}</span><input class="in" data-field="vat" value="${esc(it.vat)}" inputmode="decimal" placeholder="${esc(DEFAULT_VAT[lang])}"></label>
+          <div class="item-sum"><span>${esc(t('item.sum'))}</span><b data-sum></b></div>
+        </div>
+      </div>`).join('');
+  }
+
+  function refreshRowSums(c) {
+    $$('[data-sum]', itemsEl).forEach((el, i) => { el.textContent = c.lines[i] ? money(c.lines[i].net) : ''; });
+  }
+
+  function updateTypeLabels() {
+    $('#dueLabel').textContent = t(`due.${state.type}`);
+    $('#paidLabel').textContent = t(`paid.${state.type}`);
+  }
+
+  function renderLogoField() {
+    const thumb = $('#logoThumb');
+    if (state.logo) {
+      thumb.innerHTML = '';
+      const img = new Image();
+      img.alt = 'Logo';
+      img.src = state.logo;
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = t('logo.ph');
+    }
+    $('#logoRemove').hidden = !state.logo;
+    $('#logoBtnText').textContent = state.logo ? t('logo.change') : t('logo.upload');
+  }
+
+  function fillEditor() {
+    $$('[data-key]', editor).forEach(el => {
+      const k = el.dataset.key;
+      if (el.type === 'checkbox') el.checked = !!state[k];
+      else if (el.type === 'radio') el.checked = el.value.toLowerCase() === String(state[k]).toLowerCase();
+      else el.value = state[k] == null ? '' : state[k];
+    });
+    renderItems();
+    updateTypeLabels();
+    renderLogoField();
+    syncClientPick();
+  }
+
+  function update() {
+    const c = calc();
+    renderDoc(c);
+    refreshRowSums(c);
+    save();
+  }
+
+  function onEdit(e) {
+    const el = e.target;
+    if (el.dataset.key) {
+      const k = el.dataset.key;
+      if (el.type === 'checkbox') state[k] = el.checked;
+      else if (el.type === 'radio') { if (!el.checked) return; state[k] = el.value; }
+      else state[k] = el.value;
+      if (k === 'type') updateTypeLabels();
+      if (k === 'toName') syncClientPick();
+      update();
+    } else if (el.dataset.field) {
+      const row = el.closest('[data-idx]');
+      if (!row) return;
+      const i = +row.dataset.idx;
+      if (!state.items[i]) return;
+      state.items[i][el.dataset.field] = el.value;
+      update();
+    }
+  }
+  editor.addEventListener('input', onEdit);
+  editor.addEventListener('change', onEdit);
+  editor.addEventListener('submit', e => e.preventDefault());
+
+  itemsEl.addEventListener('click', e => {
+    const btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    const i = +btn.closest('[data-idx]').dataset.idx;
+    state.items.splice(i, 1);
+    if (!state.items.length) state.items.push(newItem());
+    renderItems();
+    update();
+  });
+
+  $('#addItem').addEventListener('click', () => {
+    const last = state.items[state.items.length - 1];
+    state.items.push(newItem(last && last.vat !== '' ? last.vat : undefined));
+    renderItems();
+    update();
+    const inputs = $$('[data-field="desc"]', itemsEl);
+    const f = inputs[inputs.length - 1];
+    if (f) f.focus();
+  });
+
+  $('#logoInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file || !/^image\//.test(file.type)) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const w0 = img.naturalWidth || 400, h0 = img.naturalHeight || 160;
+        const sc = Math.min(1, 480 / Math.max(w0, h0));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w0 * sc));
+        cv.height = Math.max(1, Math.round(h0 * sc));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        try { state.logo = cv.toDataURL('image/png'); } catch (err) { state.logo = ''; }
+        renderLogoField();
+        update();
+      };
+      img.onerror = () => alert(t('alert.img'));
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  $('#logoRemove').addEventListener('click', () => { state.logo = ''; renderLogoField(); update(); });
+
+  const hasContent = () => !!(state.fromName.trim() || state.toName.trim() || state.items.some(i => i.desc.trim() || num(i.price)));
+
+  function nextNumber(s) {
+    s = String(s || '');
+    const m = s.match(/(\d+)(\D*)$/);
+    if (!m) return s ? `${s}-2` : blank().number;
+    const n = String(parseInt(m[1], 10) + 1).padStart(m[1].length, '0');
+    return s.slice(0, m.index) + n + m[2];
+  }
+
+  function replaceState(next, msg) {
+    state = next;
+    fillEditor();
+    if (msg) flashMsg = msg;
+    update();
+  }
+
+  $('#newDoc').addEventListener('click', () => {
+    if (!confirm(t('confirm.new'))) return;
+    const b = blank();
+    ['type', 'currency', 'template', 'accent', 'logo', 'fromName', 'fromAddress', 'fromTax', 'fromContact', 'notes'].forEach(k => { b[k] = state[k]; });
+    b.number = nextNumber(state.number);
+    b.items = [newItem(state.items[0] && state.items[0].vat !== '' ? state.items[0].vat : undefined)];
+    replaceState(b);
+  });
+
+  $('#dupDoc').addEventListener('click', () => {
+    const copy = JSON.parse(JSON.stringify(state));
+    const today = new Date();
+    const oldDate = parseISO(state.date), oldDue = parseISO(state.due);
+    copy.number = nextNumber(state.number);
+    copy.date = isoDate(today);
+    if (oldDate && oldDue) copy.due = isoDate(addDays(today, Math.round((oldDue - oldDate) / 864e5)));
+    const next = sanitize(copy);
+    replaceState(next, t('status.dup', { n: next.number }));
+  });
+
+  $('#sampleDoc').addEventListener('click', () => {
+    if (hasContent() && !confirm(t('confirm.sample'))) return;
+    replaceState(sample());
+  });
+
+  $('#exportBtn').addEventListener('click', () => {
+    const data = JSON.stringify({ app: 'kalem', version: 1, exportedAt: new Date().toISOString(), doc: state }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kalem-${(state.number.trim() || 'document').replace(/[^\w.-]+/g, '-')}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  });
+
+  $('#importBtn').addEventListener('click', () => $('#importInput').click());
+  $('#importInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { alert(t('alert.import')); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      let next = null;
+      try {
+        const o = JSON.parse(String(reader.result));
+        const src = o && typeof o === 'object' && o.doc && typeof o.doc === 'object' ? o.doc : o;
+        if (src && typeof src === 'object' && ('items' in src || 'fromName' in src || 'toName' in src)) next = sanitize(src);
+      } catch (err) { next = null; }
+      if (!next) { alert(t('alert.import')); return; }
+      if (hasContent() && !confirm(t('confirm.import'))) return;
+      replaceState(next, t('status.imported'));
+    };
+    reader.onerror = () => alert(t('alert.import'));
+    reader.readAsText(file);
+  });
+
+  function saveClients() { store.set(CLIENTS_KEY, JSON.stringify(clients)); }
+
+  function renderClients() {
+    $('#clientTools').hidden = !clients.length;
+    const sorted = clients.slice().sort((a, b) => a.name.localeCompare(b.name, loc()));
+    pickEl.innerHTML = `<option value="">${esc(t('client.pick'))}</option>` + sorted.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    pickEl.setAttribute('aria-label', t('client.pick'));
+    syncClientPick();
+  }
+
+  function syncClientPick() {
+    const name = (state.toName || '').trim().toLocaleLowerCase(loc());
+    const match = name ? clients.find(c => c.name.toLocaleLowerCase(loc()) === name) : null;
+    pickEl.value = match ? match.id : '';
+    $('#clientDel').hidden = !match;
+  }
+
+  pickEl.addEventListener('change', () => {
+    const c = clients.find(x => x.id === pickEl.value);
+    if (!c) { $('#clientDel').hidden = true; return; }
+    state.toName = c.name;
+    state.toAddress = c.address;
+    state.toTax = c.tax;
+    state.toContact = c.contact;
+    fillEditor();
+    update();
+  });
+
+  $('#clientSave').addEventListener('click', () => {
+    const name = state.toName.trim();
+    if (!name) {
+      alert(t('alert.needName'));
+      const f = $('[data-key="toName"]', editor);
+      if (f) f.focus();
+      return;
+    }
+    const data = { name, address: state.toAddress, tax: state.toTax, contact: state.toContact };
+    const lower = name.toLocaleLowerCase(loc());
+    const existing = clients.find(c => c.name.toLocaleLowerCase(loc()) === lower);
+    if (existing) Object.assign(existing, data);
+    else clients.push(Object.assign({ id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}` }, data));
+    saveClients();
+    renderClients();
+    statusEl.textContent = t('status.clientSaved');
+  });
+
+  $('#clientDel').addEventListener('click', () => {
+    const c = clients.find(x => x.id === pickEl.value);
+    if (!c || !confirm(t('confirm.delClient', { name: c.name }))) return;
+    clients = clients.filter(x => x.id !== c.id);
+    saveClients();
+    renderClients();
+  });
+
+  function setView(v) {
+    appEl.dataset.view = v;
+    $$('[data-view-btn]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.viewBtn === v)));
+    $('#toggleView').textContent = v === 'edit' ? t('mbar.preview') : t('mbar.edit');
+    if (v === 'preview') requestAnimationFrame(fit);
+  }
+  $$('[data-view-btn]').forEach(b => b.addEventListener('click', () => setView(b.dataset.viewBtn)));
+  $('#toggleView').addEventListener('click', () => {
+    setView(appEl.dataset.view === 'edit' ? 'preview' : 'edit');
+    $('.view-seg').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  let baseTitle = document.title;
+  function preparePrint() {
+    printRoot.innerHTML = '';
+    const clone = docEl.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.style.transform = '';
+    printRoot.appendChild(clone);
+    const title = t(`d.${state.type}`);
+    const who = state.toName.trim() ? ` - ${state.toName.trim()}` : '';
+    document.title = `${title.charAt(0)}${title.slice(1).toLocaleLowerCase(loc())} ${state.number}${who}`;
+  }
+  function cleanupPrint() { printRoot.innerHTML = ''; document.title = baseTitle; }
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', cleanupPrint);
+  $$('[data-print]').forEach(b => b.addEventListener('click', () => { preparePrint(); window.print(); }));
+
+  function updatePrices() {
+    const per = billing === 'monthly' ? t('per.month') : t('per.year');
+    $$('[data-billing]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.billing === billing)));
+    $$('[data-price]').forEach(p => {
+      const price = p.dataset[billing];
+      p.querySelector('b').textContent = price;
+      p.querySelector('span').textContent = per;
+      const note = p.parentElement.querySelector('[data-note]');
+      if (note) note.textContent = t('pro.note', { p: `${price}${per.replace(/\s+/g, '')}` });
+    });
+  }
+  $$('[data-billing]').forEach(b => b.addEventListener('click', () => { billing = b.dataset.billing; updatePrices(); }));
+
+  const dlg = $('#waitlist');
+  function openWaitlist(plan) {
+    const name = t(`plan.${plan}`);
+    dlg.dataset.plan = plan;
+    $('#wlTitle').textContent = t('wl.soon', { plan: name });
+    $('#wlForm').hidden = false;
+    $('#wlText').hidden = false;
+    $('#wlDone').hidden = true;
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else if (CONFIG.contactEmail) location.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(t('wl.subject', { plan: name }))}`;
+    else alert(t('alert.soon', { plan: name }));
+  }
+  $$('[data-plan]').forEach(b => b.addEventListener('click', () => {
+    const plan = b.dataset.plan;
+    const url = ((CONFIG.paymentLinks[plan] || {})[billing] || '').trim();
+    if (url) { window.open(url, '_blank', 'noopener'); return; }
+    openWaitlist(plan);
+  }));
+  $('#wlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#wlEmail');
+    if (!input.checkValidity()) { input.reportValidity(); return; }
+    const name = t(`plan.${dlg.dataset.plan || 'pro'}`);
+    if (CONFIG.contactEmail) {
+      const subj = encodeURIComponent(t('wl.subject', { plan: name }));
+      const body = encodeURIComponent(t('wl.body', { plan: name, email: input.value.trim() }));
+      location.href = `mailto:${CONFIG.contactEmail}?subject=${subj}&body=${body}`;
+    }
+    $('#wlForm').hidden = true;
+    $('#wlText').hidden = true;
+    $('#wlDone').hidden = false;
+    input.value = '';
+  });
+  $('[data-close]', dlg).addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    $$('[data-i18n-ph]').forEach(el => el.setAttribute('placeholder', t(el.dataset.i18nPh)));
+    document.title = t('meta.title');
+    baseTitle = document.title;
+    const md = $('meta[name="description"]');
+    if (md) md.setAttribute('content', t('meta.desc'));
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  }
+
+  function setLang(next) {
+    if (!LANGS.includes(next) || next === lang) return;
+    lang = next;
+    store.set(LANG_KEY, lang);
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.toString());
+    } catch (e) { lang = next; }
+    applyLang();
+    fillEditor();
+    renderClients();
+    setView(appEl.dataset.view);
+    updatePrices();
+    const c = calc();
+    renderDoc(c);
+    refreshRowSums(c);
+    statusEl.textContent = t('status.saved');
+  }
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  $('#year').textContent = new Date().getFullYear();
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if ('ResizeObserver' in window) new ResizeObserver(() => fit()).observe(stage);
+  window.addEventListener('resize', fit);
+
+  snapshotTr();
+  state = load();
+  applyLang();
+  fillEditor();
+  renderClients();
+  setView('edit');
+  updatePrices();
+  const c0 = calc();
+  renderDoc(c0);
+  refreshRowSums(c0);
+  statusEl.textContent = t('status.saved');
+})();
+</script>
+</body>
+</html>
