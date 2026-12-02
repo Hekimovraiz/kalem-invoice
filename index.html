@@ -295,6 +295,13 @@ input[type="date"].in::-webkit-date-and-time-value{text-align:left}
 .plan .btn{margin-top:auto;width:100%}
 .plan.featured .btn.primary{background:var(--mint);color:var(--ink);box-shadow:none}
 .plan.featured .btn.primary:hover{background:#A9E0CB}
+.paymethods{margin:36px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pm-label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pm-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pm{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.pm svg{width:16px;height:16px;color:var(--accent);flex:none}
+.pm-secure{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--muted);margin:0;max-width:560px}
+.pm-secure svg{width:15px;height:15px;color:var(--accent);flex:none}
 @media (max-width:900px){.plans{grid-template-columns:1fr;max-width:470px;margin:0 auto;gap:26px}}
 
 .faq{padding:24px 0 96px}
@@ -657,6 +664,17 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
           <button type="button" class="btn ghost" data-plan="team" data-i18n="team.cta">1 ay ücretsiz dene</button>
         </div>
       </div>
+      <div class="paymethods">
+        <span class="pm-label" data-i18n="pay.label">Ödeme yöntemleri</span>
+        <div class="pm-list">
+          <span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Apple Pay</span>
+          <span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Google Pay</span>
+          <span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Visa</span>
+          <span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Mastercard</span>
+          <span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.2"/></svg>PayPal</span>
+        </div>
+        <p class="pm-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="pay.secure">Ödeme güvenli ödeme sayfasında yapılır; kart bilgilerin bize ulaşmaz.</span></p>
+      </div>
     </div>
   </section>
 
@@ -673,6 +691,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
         <details><summary data-i18n="q4">PDF'i nasıl indiririm?</summary><p data-i18n="a4">“PDF indir” düğmesine bas. Açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet”i seç. iPhone'da Paylaş → Yazdır adımlarından sonra Kaydet'e dokun.</p></details>
         <details><summary data-i18n="q5">Bu belgeler yasal fatura yerine geçer mi?</summary><p data-i18n="a5">Kalem; teklif, proforma ve serbest çalışan faturaları için tasarlandı. e-Fatura ya da e-Arşiv yükümlülüğün varsa resmi faturayı yetkili sistem üzerinden düzenlemen gerekir. Emin değilsen mali müşavirine danış.</p></details>
         <details><summary data-i18n="q6">Hangi para birimlerini ve vergi oranlarını kullanabilirim?</summary><p data-i18n="a6">Türk lirası, Azerbaycan manatı, ABD doları, euro, İngiliz sterlini ve Rus rublesi desteklenir. KDV oranını her kalem için ayrı girebilirsin; farklı oranlar belgede ayrı satırlarda gösterilir.</p></details>
+        <details><summary data-i18n="q7">Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary><p data-i18n="a7">Kredi ve banka kartı (Visa, Mastercard), Apple Pay, Google Pay ve PayPal. Apple Pay Safari'de, Google Pay Chrome'da, cihazın destekliyorsa ödeme sayfasında otomatik görünür.</p></details>
       </div>
     </div>
   </section>
@@ -804,6 +823,8 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'q4': 'PDF-i necə yükləyim?', 'a4': '“PDF yüklə” düyməsinə bas, açılan çap pəncərəsində təyinat olaraq “PDF kimi saxla” seçimini et. iPhone-da Paylaş → Çap et addımlarından sonra Saxla düyməsinə toxun.',
       'q5': 'Bu sənədlər rəsmi elektron qaimə-fakturanı əvəz edirmi?', 'a5': 'Kalem təklif, proforma və frilanser fakturaları üçün hazırlanıb. Rəsmi elektron qaimə-faktura yazmağa borclusansa, onu səlahiyyətli sistem üzərindən təqdim etməlisən. Əmin deyilsənsə, mühasibinlə məsləhətləş.',
       'q6': 'Hansı valyuta və vergi dərəcələrindən istifadə edə bilərəm?', 'a6': 'Türk lirəsi, Azərbaycan manatı, ABŞ dolları, avro, İngilis funt sterlinqi və Rusiya rublu. ƏDV dərəcəsini hər sətir üçün ayrıca yaza bilərsən; fərqli dərəcələr sənəddə ayrı sətirlərdə göstərilir.',
+      'pay.label': 'Ödəniş üsulları', 'pay.secure': 'Ödəniş təhlükəsiz ödəniş səhifəsində edilir; kart məlumatların bizə gəlmir.',
+      'q7': 'Hansı ödəniş üsullarını qəbul edirsiniz?', 'a7': 'Kredit və debet kartı (Visa, Mastercard), Apple Pay, Google Pay və PayPal. Apple Pay Safari-də, Google Pay Chrome-da, cihazın dəstəkləyirsə ödəniş səhifəsində avtomatik görünür.',
       'final.title': 'Növbəti fakturan bir dəqiqə uzaqdadır.', 'final.lead': 'Qeydiyyat yox, kart yox. İndi yoxla.', 'final.cta': 'Faktura yarat <span aria-hidden="true">→</span>',
       'foot.text': 'Məlumatların yalnız sənin cihazında saxlanılır.',
       'wl.text': 'Açılanda ilk xəbəri sən al. E-poçtunu qoy, sənə yazaq.', 'wl.submit': 'Xəbər ver', 'wl.done': 'Təşəkkürlər! Plan açılanda sənə xəbər verəcəyik.',
@@ -885,6 +906,8 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'q4': 'How do I download the PDF?', 'a4': 'Tap “Download PDF” and choose “Save as PDF” as the destination in the print dialog. On iPhone, tap Save after Share → Print.',
       'q5': 'Do these documents count as official invoices?', 'a5': 'Kalem is built for quotes, proformas and freelancer invoices. If you’re required to issue official e-invoices, issue them through the authorized system. If you’re not sure, ask your accountant.',
       'q6': 'Which currencies and tax rates can I use?', 'a6': 'Turkish lira, Azerbaijani manat, US dollar, euro, British pound and Russian ruble. You can set a VAT rate per line item, and different rates appear on separate lines.',
+      'pay.label': 'Payment methods', 'pay.secure': 'Payment happens on a secure checkout page; your card details never reach us.',
+      'q7': 'Which payment methods do you accept?', 'a7': 'Credit and debit cards (Visa, Mastercard), Apple Pay, Google Pay and PayPal. Apple Pay appears in Safari and Google Pay in Chrome automatically on the checkout page when your device supports them.',
       'final.title': 'Your next invoice is a minute away.', 'final.lead': 'No sign-up, no card. Try it now.', 'final.cta': 'Create an invoice <span aria-hidden="true">→</span>',
       'foot.text': 'Your data is stored only on your device.',
       'wl.text': 'Be the first to know when it opens. Leave your email and we’ll write to you.', 'wl.submit': 'Notify me', 'wl.done': 'Thanks! We’ll let you know when the plan opens.',
@@ -966,6 +989,8 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'q4': 'Как скачать PDF?', 'a4': 'Нажмите «Скачать PDF» и в окне печати выберите «Сохранить как PDF». На iPhone после «Поделиться → Напечатать» нажмите «Сохранить».',
       'q5': 'Заменяют ли эти документы официальный счёт-фактуру?', 'a5': 'Kalem создан для коммерческих предложений, проформ и счетов фрилансеров. Если вы обязаны выставлять официальные электронные счета-фактуры, оформляйте их через уполномоченную систему. Если не уверены, посоветуйтесь с бухгалтером.',
       'q6': 'Какие валюты и ставки налога доступны?', 'a6': 'Турецкая лира, азербайджанский манат, доллар США, евро, фунт стерлингов и российский рубль. Ставку НДС можно задать для каждой позиции, разные ставки показываются отдельными строками.',
+      'pay.label': 'Способы оплаты', 'pay.secure': 'Оплата проходит на защищённой странице, данные карты к нам не попадают.',
+      'q7': 'Какие способы оплаты вы принимаете?', 'a7': 'Банковские карты (Visa, Mastercard), Apple Pay, Google Pay и PayPal. Apple Pay в Safari и Google Pay в Chrome появляются на странице оплаты автоматически, если ваше устройство их поддерживает.',
       'final.title': 'Ваш следующий счёт будет готов через минуту.', 'final.lead': 'Без регистрации и карты. Попробуйте сейчас.', 'final.cta': 'Создать счёт <span aria-hidden="true">→</span>',
       'foot.text': 'Ваши данные хранятся только на вашем устройстве.',
       'wl.text': 'Узнайте первым, когда тариф откроется. Оставьте email, и мы напишем.', 'wl.submit': 'Сообщить мне', 'wl.done': 'Спасибо! Мы сообщим, когда тариф откроется.',
