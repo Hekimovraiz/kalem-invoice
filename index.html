@@ -325,6 +325,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .foot-in .brand{font-size:19px;color:var(--ink)}
 .foot-in .brand svg{width:24px;height:24px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-links a{color:var(--muted);text-decoration:none}
+.foot-links a:hover{color:var(--accent);text-decoration:underline}
 
 dialog{border:0;border-radius:24px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -713,6 +716,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E5E4B"/><path d="M16 6l6.5 9.5L16 26l-6.5-10.5z" fill="#F5F2EA"/><circle cx="16" cy="15.5" r="1.9" fill="#0E5E4B"/></svg>
       Kalem
     </a>
+    <nav class="foot-links"><a href="terms.html" data-i18n="foot.terms">Kullanım şartları</a><a href="privacy.html" data-i18n="foot.privacy">Gizlilik</a><a href="refund.html" data-i18n="foot.refund">İade politikası</a></nav>
     <span>© <span id="year">2026</span> Kalem · <span data-i18n="foot.text">Verilerin yalnızca senin cihazında saklanır.</span></span>
   </div>
 </footer>
@@ -740,6 +744,13 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
     paymentLinks: {
       pro:  { monthly: '', yearly: '' },
       team: { monthly: '', yearly: '' }
+    },
+    paddle: {
+      token: '',
+      prices: {
+        pro:  { monthly: '', yearly: '' },
+        team: { monthly: '', yearly: '' }
+      }
     },
     contactEmail: ''
   };
@@ -826,7 +837,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'pay.label': 'Ödəniş üsulları', 'pay.secure': 'Ödəniş təhlükəsiz ödəniş səhifəsində edilir; kart məlumatların bizə gəlmir.',
       'q7': 'Hansı ödəniş üsullarını qəbul edirsiniz?', 'a7': 'Kredit və debet kartı (Visa, Mastercard), Apple Pay, Google Pay və PayPal. Apple Pay Safari-də, Google Pay Chrome-da, cihazın dəstəkləyirsə ödəniş səhifəsində avtomatik görünür.',
       'final.title': 'Növbəti fakturan bir dəqiqə uzaqdadır.', 'final.lead': 'Qeydiyyat yox, kart yox. İndi yoxla.', 'final.cta': 'Faktura yarat <span aria-hidden="true">→</span>',
-      'foot.text': 'Məlumatların yalnız sənin cihazında saxlanılır.',
+      'foot.text': 'Məlumatların yalnız sənin cihazında saxlanılır.', 'foot.terms': 'İstifadə şərtləri', 'foot.privacy': 'Məxfilik', 'foot.refund': 'Geri qaytarma siyasəti',
       'wl.text': 'Açılanda ilk xəbəri sən al. E-poçtunu qoy, sənə yazaq.', 'wl.submit': 'Xəbər ver', 'wl.done': 'Təşəkkürlər! Plan açılanda sənə xəbər verəcəyik.',
       'meta.title': 'Kalem — Bir dəqiqəyə peşəkar faktura və təklif', 'meta.desc': 'Qeydiyyatsız pulsuz faktura, təklif və proforma hazırla, PDF kimi yüklə. ƏDV və endirim avtomatik hesablanır, məlumatların cihazında qalır.',
       'd.fatura': 'FAKTURA', 'd.teklif': 'TƏKLİF', 'd.proforma': 'PROFORMA',
@@ -909,7 +920,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'pay.label': 'Payment methods', 'pay.secure': 'Payment happens on a secure checkout page; your card details never reach us.',
       'q7': 'Which payment methods do you accept?', 'a7': 'Credit and debit cards (Visa, Mastercard), Apple Pay, Google Pay and PayPal. Apple Pay appears in Safari and Google Pay in Chrome automatically on the checkout page when your device supports them.',
       'final.title': 'Your next invoice is a minute away.', 'final.lead': 'No sign-up, no card. Try it now.', 'final.cta': 'Create an invoice <span aria-hidden="true">→</span>',
-      'foot.text': 'Your data is stored only on your device.',
+      'foot.text': 'Your data is stored only on your device.', 'foot.terms': 'Terms', 'foot.privacy': 'Privacy', 'foot.refund': 'Refunds',
       'wl.text': 'Be the first to know when it opens. Leave your email and we’ll write to you.', 'wl.submit': 'Notify me', 'wl.done': 'Thanks! We’ll let you know when the plan opens.',
       'meta.title': 'Kalem — Professional invoices and quotes in a minute', 'meta.desc': 'Create free invoices, quotes and proformas without signing up and download them as PDFs. VAT and discounts are calculated automatically; your data stays on your device.',
       'd.fatura': 'INVOICE', 'd.teklif': 'QUOTE', 'd.proforma': 'PROFORMA',
@@ -992,7 +1003,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
       'pay.label': 'Способы оплаты', 'pay.secure': 'Оплата проходит на защищённой странице, данные карты к нам не попадают.',
       'q7': 'Какие способы оплаты вы принимаете?', 'a7': 'Банковские карты (Visa, Mastercard), Apple Pay, Google Pay и PayPal. Apple Pay в Safari и Google Pay в Chrome появляются на странице оплаты автоматически, если ваше устройство их поддерживает.',
       'final.title': 'Ваш следующий счёт будет готов через минуту.', 'final.lead': 'Без регистрации и карты. Попробуйте сейчас.', 'final.cta': 'Создать счёт <span aria-hidden="true">→</span>',
-      'foot.text': 'Ваши данные хранятся только на вашем устройстве.',
+      'foot.text': 'Ваши данные хранятся только на вашем устройстве.', 'foot.terms': 'Условия', 'foot.privacy': 'Конфиденциальность', 'foot.refund': 'Возврат средств',
       'wl.text': 'Узнайте первым, когда тариф откроется. Оставьте email, и мы напишем.', 'wl.submit': 'Сообщить мне', 'wl.done': 'Спасибо! Мы сообщим, когда тариф откроется.',
       'meta.title': 'Kalem — профессиональные счета и предложения за минуту', 'meta.desc': 'Создавайте бесплатные счета, коммерческие предложения и проформы без регистрации и скачивайте их в PDF. НДС и скидки считаются автоматически, данные остаются на вашем устройстве.',
       'd.fatura': 'СЧЁТ', 'd.teklif': 'ПРЕДЛОЖЕНИЕ', 'd.proforma': 'СЧЁТ-ПРОФОРМА',
@@ -1656,6 +1667,29 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
   }
   $$('[data-billing]').forEach(b => b.addEventListener('click', () => { billing = b.dataset.billing; updatePrices(); }));
 
+  const PADDLE_LOCALES = { tr: 'tr', az: 'tr', en: 'en', ru: 'ru' };
+  let paddleReady = null;
+  const paddleEnabled = () => !!(CONFIG.paddle && String(CONFIG.paddle.token || '').trim());
+  function loadPaddle() {
+    if (paddleReady) return paddleReady;
+    paddleReady = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+      sc.async = true;
+      sc.onload = () => {
+        try {
+          const token = String(CONFIG.paddle.token).trim();
+          if (token.startsWith('test_')) window.Paddle.Environment.set('sandbox');
+          window.Paddle.Initialize({ token, checkout: { settings: { displayMode: 'overlay', theme: 'light', locale: PADDLE_LOCALES[lang] } } });
+          resolve(window.Paddle);
+        } catch (err) { paddleReady = null; reject(err); }
+      };
+      sc.onerror = () => { paddleReady = null; reject(new Error('paddle')); };
+      document.head.appendChild(sc);
+    });
+    return paddleReady;
+  }
+
   const dlg = $('#waitlist');
   function openWaitlist(plan) {
     const name = t(`plan.${plan}`);
@@ -1670,6 +1704,13 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
   }
   $$('[data-plan]').forEach(b => b.addEventListener('click', () => {
     const plan = b.dataset.plan;
+    const priceId = paddleEnabled() ? String(((CONFIG.paddle.prices || {})[plan] || {})[billing] || '').trim() : '';
+    if (priceId) {
+      loadPaddle()
+        .then(P => P.Checkout.open({ items: [{ priceId, quantity: 1 }], settings: { locale: PADDLE_LOCALES[lang] } }))
+        .catch(() => openWaitlist(plan));
+      return;
+    }
     const url = ((CONFIG.paymentLinks[plan] || {})[billing] || '').trim();
     if (url) { window.open(url, '_blank', 'noopener'); return; }
     openWaitlist(plan);
@@ -1733,6 +1774,7 @@ dialog::backdrop{background:rgba(20,22,26,.55);-webkit-backdrop-filter:blur(3px)
   window.addEventListener('resize', fit);
 
   snapshotTr();
+  if (paddleEnabled()) loadPaddle().catch(() => {});
   state = load();
   applyLang();
   fillEditor();
